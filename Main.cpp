@@ -5,7 +5,7 @@
 
 bool isBallHitBlocks(Ball& ball, Block& block)
 {
-	if (ball.intersects(block))
+	if (ball.getCircle().intersects(block))
 	{
 		return true;
 	}
@@ -35,7 +35,7 @@ void Main()
 		for (auto& ball : balls)
 		{
 			ball.update();
-			ball.draw();
+			ball.getCircle().draw();
 			ball.vanish();
 		}
 

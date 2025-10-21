@@ -3,9 +3,10 @@
 
 #include <Siv3D.hpp>
 
-class Ball : public Circle
+class Ball
 {
 private:
+	Circle circle;
 	Vec2 velocity;
 	bool isCollided;
 	bool alive;
@@ -20,6 +21,10 @@ public:
 	void vanish();
 	bool isBallintersectsWall();
 	bool isAlive() const;
+	
+	// Provide access to the circle for drawing and collision detection
+	const Circle& getCircle() const;
+	Circle& getCircle();
 };
 
 #endif // BALL_H

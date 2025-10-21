@@ -2,7 +2,7 @@
 #include "Ball.h"
 
 Ball::Ball(double x, double y, double r, Vec2 initialVelocity, bool initialAlive)
-	: Circle(x, y, r), velocity(initialVelocity), alive(initialAlive)
+	: circle(x, y, r), velocity(initialVelocity), alive(initialAlive)
 {
 
 }
@@ -18,18 +18,18 @@ Vec2 Ball::getVelocity()
 
 void Ball::update()
 {
-	x += (velocity.x * Scene::DeltaTime());
-	y += (velocity.y * Scene::DeltaTime());
+	circle.x += (velocity.x * Scene::DeltaTime());
+	circle.y += (velocity.y * Scene::DeltaTime());
 }
 
 bool Ball::isBallintersectsWall()
 {
 	// Collision detection of balls
-	if (x <= 0 || (Scene::Width() <= x))
+	if (circle.x <= 0 || (Scene::Width() <= circle.x))
 	{
 		return true;
 	}
-	if (y <= 0 || Scene::Height() <= y)
+	if (circle.y <= 0 || Scene::Height() <= circle.y)
 	{
 		return true;
 	}
@@ -48,4 +48,14 @@ void Ball::vanish()
 	{
 		alive = false;
 	}
+}
+
+const Circle& Ball::getCircle() const
+{
+	return circle;
+}
+
+Circle& Ball::getCircle()
+{
+	return circle;
 }

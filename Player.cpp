@@ -3,7 +3,7 @@
 #include "Ball.h"
 
 Player::Player(double x, double y, double w, double h, Vec2 initialVelocity)
-	:rect(x, y, w, h), velocity(initialVelocity)
+	:rect(x, y, w, h), velocity(initialVelocity), playerTexture(U"assets/player.png")
 {
 
 }
@@ -22,7 +22,11 @@ void Player::update()
 
 void Player::draw() const
 {
-	rect.draw();
+	// 画像で描画
+	playerTexture.resized(rect.size).draw(rect.pos);
+	
+	// 四角形で描画する場合
+	// rect.draw();
 }
 
 void Player::shoot(Array<Ball>& balls)

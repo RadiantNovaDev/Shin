@@ -6,6 +6,7 @@ class Player
 private:
 	RectF rect;
 	Vec2 velocity;
+	Texture playerTexture;
 public:
 	Player(double x, double y, double w, double h, Vec2 initialVelocity);
 	void update();

@@ -22,11 +22,7 @@ void Player::update()
 
 void Player::draw() const
 {
-	// 画像で描画
-	playerTexture.resized(rect.size).draw(rect.pos);
-	
-	// 四角形で描画する場合
-	// rect.draw();
+	playerTexture.resized(rect.size * 3.0).draw(rect.pos);
 }
 
 void Player::shoot(Array<Ball>& balls)

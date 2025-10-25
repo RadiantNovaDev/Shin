@@ -17,7 +17,7 @@ void Main()
 	// Initial setting
 	Scene::SetBackground(ColorF{ 0.6, 0.8, 0.7 });
 
-	Player player{ Scene::CenterF().x, Scene::Height() * 0.9, 50.0, 50.0, {300.0,0} };
+	Player player{ Scene::CenterF().x, Scene::Height() * 0.8, 50.0, 50.0, {300.0,0} };
 	Array<Ball> balls;
 	Array<Block> blocks;
 	for (int32 i = 0; i < 4; ++i)

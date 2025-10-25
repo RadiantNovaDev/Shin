@@ -1,0 +1,17 @@
+﻿#include <Siv3D.hpp>
+#include "EnemyBall.h"
+
+class Enemy : public RectF
+{
+private:
+	RectF rect;
+	bool isBroken;
+	Texture enemyTexture;
+
+public:
+	Enemy(double x, double y, double w, double h, bool isBroken);
+	void setBroken(bool newStatus);
+	bool getBroken();
+	void shoot(Array<EnemyBall>& enemyBalls);
+	void draw() const;
+};

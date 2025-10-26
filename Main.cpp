@@ -18,12 +18,14 @@ void Main()
 	// Initial setting
 	Scene::SetBackground(ColorF{ 0.6, 0.8, 0.7 });
 
-	Player player{ Scene::CenterF().x, Scene::Height() * 0.8, 50.0, 50.0, {300.0,0} };
+	// Player and Enemy's rect size is 50.0 x 50.0, but displayed at 3x size (150.0 x 150.0)
+	// To center the displayed image, we need to offset by half the display width (75.0)
+	Player player{ Scene::CenterF().x - 75.0, Scene::Height() * 0.8, 50.0, 50.0, {300.0,0} };
 	Array<Ball> balls;  // Player's balls
 	Array<EnemyBall> enemyBalls;  // Enemy's balls
 	
 	// Single enemy at the center
-	Enemy enemy{ Scene::CenterF().x, 0, 50.0, 50.0, false };
+	Enemy enemy{ Scene::CenterF().x - 75.0, 0, 50.0, 50.0, false };
 
 	// Main loop
 	while (System::Update())

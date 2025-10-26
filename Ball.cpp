@@ -2,7 +2,7 @@
 #include "Ball.h"
 
 Ball::Ball(double x, double y, double r, Vec2 initialVelocity, bool initialAlive)
-	: circle(x, y, r), velocity(initialVelocity), alive(initialAlive)
+	: circle(x, y, r), velocity(initialVelocity), alive(initialAlive), ballTexture(U"assets/seed.png")
 {
 
 }
@@ -11,6 +11,7 @@ void Ball::setVelocity(Vec2 newVelocity)
 {
 	velocity = newVelocity;
 }
+
 Vec2 Ball::getVelocity()
 {
 	return velocity;
@@ -48,6 +49,12 @@ void Ball::vanish()
 	{
 		alive = false;
 	}
+}
+
+void Ball::draw() const
+{
+	// 画像で描画（20倍のサイズ）
+	ballTexture.resized(circle.r).drawAt(circle.center);
 }
 
 const Circle& Ball::getCircle() const

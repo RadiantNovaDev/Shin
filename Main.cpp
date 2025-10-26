@@ -6,7 +6,7 @@
 
 bool isBallHitEnemy(Ball& ball, Enemy& enemy)
 {
-	if (ball.getCircle().intersects(enemy))
+	if (ball.getCircle().intersects(enemy.getRect()))
 	{
 		return true;
 	}
@@ -36,7 +36,7 @@ void Main()
 		for (auto& ball : balls)
 		{
 			ball.update();
-			ball.getCircle().draw();
+			ball.draw();
 			ball.vanish();
 		}
 
@@ -44,7 +44,7 @@ void Main()
 		for (auto& enemyBall : enemyBalls)
 		{
 			enemyBall.update();
-			enemyBall.getCircle().draw();
+			enemyBall.draw();
 			enemyBall.vanish();
 		}
 

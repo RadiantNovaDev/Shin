@@ -1,7 +1,7 @@
 ﻿#include <Siv3D.hpp>
 #include "EnemyBall.h"
 
-class Enemy : public RectF
+class Enemy
 {
 private:
 	RectF rect;
@@ -14,4 +14,5 @@ public:
 	bool getBroken();
 	void shoot(Array<EnemyBall>& enemyBalls);
 	void draw() const;
+	const RectF& getRect() const;
 };

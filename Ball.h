@@ -10,6 +10,7 @@ private:
 	Vec2 velocity;
 	bool isCollided;
 	bool alive;
+	Texture ballTexture;
 
 public:
 	Ball(double x, double y, double r, Vec2 initialVelocity, bool isAlive);
@@ -21,6 +22,7 @@ public:
 	void vanish();
 	bool isBallintersectsWall();
 	bool isAlive() const;
+	void draw() const;
 	
 	// Provide access to the circle for drawing and collision detection
 	const Circle& getCircle() const;

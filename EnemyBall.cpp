@@ -2,7 +2,7 @@
 #include "EnemyBall.h"
 
 EnemyBall::EnemyBall(double x, double y, double r, Vec2 initialVelocity, bool initialAlive)
-	: circle(x, y, r), velocity(initialVelocity), alive(initialAlive)
+	: circle(x, y, r), velocity(initialVelocity), alive(initialAlive), ballTexture(U"assets/seed.png")
 {
 
 }
@@ -30,6 +30,12 @@ void EnemyBall::vanish()
 	{
 		alive = false;
 	}
+}
+
+void EnemyBall::draw() const
+{
+	// 画像で描画（20倍のサイズ）
+	ballTexture.resized(circle.r).drawAt(circle.center);
 }
 
 const Circle& EnemyBall::getCircle() const

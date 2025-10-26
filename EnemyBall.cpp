@@ -34,7 +34,6 @@ void EnemyBall::vanish()
 
 void EnemyBall::draw() const
 {
-	// 画像で描画（0.5倍のサイズ）
 	ballTexture.resized(circle.r * 2.0 * 0.5).drawAt(circle.center);
 }
 

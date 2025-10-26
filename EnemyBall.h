@@ -19,7 +19,6 @@ public:
 	bool isAlive() const;
 	void draw() const;
 	
-	// Provide access to the circle for drawing
 	const Circle& getCircle() const;
 	Circle& getCircle();
 };

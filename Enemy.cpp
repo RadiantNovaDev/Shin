@@ -33,7 +33,16 @@ void Enemy::shoot(Array<EnemyBall>& enemyBalls)
 {
 	if (KeySpace.down())
 	{
-		enemyBalls << EnemyBall{ rect.x, rect.y + rect.h, 20.0, {0, 100}, true };
+		// 描画画像の中央から発射
+		// Enemyの描画サイズは rect.size * 3.0
+		// EnemyBallの描画サイズは circle.r * 2.0 (1倍)
+		double enemyImageWidth = rect.w * 3.0;
+		double enemyImageHeight = rect.h * 3.0;
+		
+		double shootX = rect.x + enemyImageWidth / 2.0;
+		double shootY = rect.y + enemyImageHeight / 2.0;
+		
+		enemyBalls << EnemyBall{ shootX, shootY, 20.0, {0, 100}, true };
 	}
 	// Add new enemy ball to enemyBalls array when SpaceKey pressed.
 	// the ball will be shot downward (opposite direction from Player)

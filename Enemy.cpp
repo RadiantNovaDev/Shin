@@ -3,7 +3,7 @@
 #include "EnemyBall.h"
 
 Enemy::Enemy(double x, double y, double w, double h, bool isBroken)
-	:rect(x, y, w, h), isBroken(isBroken), enemyTexture(U"assets/player.png"), hitCount(0)
+	:rect(x, y, w, h), isBroken(isBroken), enemyTexture(U"assets/player.png"), enemyCoreTexture(U"assets/player_core.png"), hitCount(0)
 {
 
 }
@@ -34,7 +34,14 @@ int Enemy::getHitCount() const
 
 void Enemy::draw() const
 {
-	enemyTexture.resized(Vec2(rect.w, rect.h)).draw(Vec2(rect.x, rect.y));
+	if (hitCount >= 3)
+	{
+		enemyCoreTexture.resized(Vec2(rect.w, rect.h)).draw(Vec2(rect.x, rect.y));
+	}
+	else
+	{
+		enemyTexture.resized(Vec2(rect.w, rect.h)).draw(Vec2(rect.x, rect.y));
+	}
 }
 
 const RectF& Enemy::getRect() const

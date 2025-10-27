@@ -3,7 +3,7 @@
 #include "Ball.h"
 
 Player::Player(double x, double y, double w, double h, Vec2 initialVelocity)
-	:rect(x, y, w, h), velocity(initialVelocity), playerTexture(U"assets/player.png"), hitCount(0), isDestroyed(false)
+	:rect(x, y, w, h), velocity(initialVelocity), playerTexture(U"assets/player.png"), playerCoreTexture(U"assets/player_core.png"), hitCount(0), isDestroyed(false)
 {
 
 }
@@ -22,7 +22,14 @@ void Player::update()
 
 void Player::draw() const
 {
-	playerTexture.resized(rect.size).draw(rect.pos);
+	if (hitCount >= 3)
+	{
+		playerCoreTexture.resized(rect.size).draw(rect.pos);
+	}
+	else
+	{
+		playerTexture.resized(rect.size).draw(rect.pos);
+	}
 }
 
 void Player::shoot(Array<Ball>& balls)

@@ -7,6 +7,7 @@ private:
 	RectF rect;
 	bool isBroken;
 	Texture enemyTexture;
+	Texture enemyCoreTexture;
 	int hitCount;
 
 public:

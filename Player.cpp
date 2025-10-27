@@ -3,7 +3,7 @@
 #include "Ball.h"
 
 Player::Player(double x, double y, double w, double h, Vec2 initialVelocity)
-	:rect(x, y, w, h), velocity(initialVelocity), playerTexture(U"assets/player.png")
+	:rect(x, y, w, h), velocity(initialVelocity), playerTexture(U"assets/player.png"), hitCount(0), isDestroyed(false)
 {
 
 }
@@ -34,4 +34,23 @@ void Player::shoot(Array<Ball>& balls)
 		
 		balls << Ball{ shootX, shootY, 20.0, {0,-300}, true };
 	}
+}
+
+void Player::incrementHit()
+{
+	hitCount++;
+	if (hitCount >= 4)
+	{
+		isDestroyed = true;
+	}
+}
+
+int Player::getHitCount() const
+{
+	return hitCount;
+}
+
+bool Player::getDestroyed() const
+{
+	return isDestroyed;
 }

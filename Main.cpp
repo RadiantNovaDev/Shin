@@ -26,9 +26,13 @@ void Main()
 	// Main loop
 	while (System::Update())
 	{
-		player.update();
-		player.draw();
-		player.shoot(balls);
+		// Update and draw player
+		if (!player.getDestroyed())
+		{
+			player.update();
+			player.draw();
+			player.shoot(balls);
+		}
 
 		// Update and draw player's balls
 		for (auto& ball : balls)
@@ -53,12 +57,22 @@ void Main()
 			enemy.draw();
 		}
 
-		// Collision detection for player's balls
+		// Collision detection for player's balls hitting enemy
 		balls.remove_if([&enemy](const Ball& ball) {
 			if (ball.getCircle().intersects(enemy.getRect()) && !enemy.getBroken())
 			{
 				enemy.incrementHit();
 				return true;  // このBallを削除
+			}
+			return false;
+		});
+
+		// Collision detection for enemy's balls hitting player
+		enemyBalls.remove_if([&player](const EnemyBall& enemyBall) {
+			if (enemyBall.getCircle().intersects(player.getRect()) && !player.getDestroyed())
+			{
+				player.incrementHit();
+				return true;  // このEnemyBallを削除
 			}
 			return false;
 		});
@@ -70,6 +84,11 @@ void Main()
 		if (enemy.getBroken())
 		{
 			Print << U"Success!!";
+		}
+
+		if (player.getDestroyed())
+		{
+			Print << U"Game Over!!";
 		}
 	}
 }

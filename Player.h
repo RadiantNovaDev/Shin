@@ -7,6 +7,8 @@ private:
 	RectF rect;
 	Vec2 velocity;
 	Texture playerTexture;
+	Texture playerDamaged1Texture;
+	Texture playerDamaged2Texture;
 	Texture playerCoreTexture;
 	int hitCount;
 	bool isDestroyed;

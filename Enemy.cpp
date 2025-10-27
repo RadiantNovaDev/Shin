@@ -3,7 +3,12 @@
 #include "EnemyBall.h"
 
 Enemy::Enemy(double x, double y, double w, double h, bool isBroken)
-	:rect(x, y, w, h), isBroken(isBroken), enemyTexture(U"assets/player.png"), enemyCoreTexture(U"assets/player_core.png"), hitCount(0)
+	:rect(x, y, w, h), isBroken(isBroken), 
+	enemyTexture(U"assets/player.png"),
+	enemyDamaged1Texture(U"assets/player_hp_2.png"),
+	enemyDamaged2Texture(U"assets/player_hp_1.png"),
+	enemyCoreTexture(U"assets/player_core.png"), 
+	hitCount(0)
 {
 
 }
@@ -34,13 +39,21 @@ int Enemy::getHitCount() const
 
 void Enemy::draw() const
 {
-	if (hitCount >= 3)
-	{
-		enemyCoreTexture.resized(Vec2(rect.w, rect.h)).draw(Vec2(rect.x, rect.y));
-	}
-	else
+	if (hitCount == 0)
 	{
 		enemyTexture.resized(Vec2(rect.w, rect.h)).draw(Vec2(rect.x, rect.y));
+	}
+	else if (hitCount == 1)
+	{
+		enemyDamaged1Texture.resized(Vec2(rect.w, rect.h)).draw(Vec2(rect.x, rect.y));
+	}
+	else if (hitCount == 2)
+	{
+		enemyDamaged2Texture.resized(Vec2(rect.w, rect.h)).draw(Vec2(rect.x, rect.y));
+	}
+	else if (hitCount >= 3)
+	{
+		enemyCoreTexture.resized(Vec2(rect.w, rect.h)).draw(Vec2(rect.x, rect.y));
 	}
 }
 

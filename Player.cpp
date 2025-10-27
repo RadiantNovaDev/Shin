@@ -3,7 +3,12 @@
 #include "Ball.h"
 
 Player::Player(double x, double y, double w, double h, Vec2 initialVelocity)
-	:rect(x, y, w, h), velocity(initialVelocity), playerTexture(U"assets/player.png"), playerCoreTexture(U"assets/player_core.png"), hitCount(0), isDestroyed(false)
+	:rect(x, y, w, h), velocity(initialVelocity), 
+	playerTexture(U"assets/player.png"), 
+	playerDamaged1Texture(U"assets/player_hp_2.png"),
+	playerDamaged2Texture(U"assets/player_hp_1.png"),
+	playerCoreTexture(U"assets/player_core.png"), 
+	hitCount(0), isDestroyed(false)
 {
 
 }
@@ -22,13 +27,21 @@ void Player::update()
 
 void Player::draw() const
 {
-	if (hitCount >= 3)
-	{
-		playerCoreTexture.resized(rect.size).draw(rect.pos);
-	}
-	else
+	if (hitCount == 0)
 	{
 		playerTexture.resized(rect.size).draw(rect.pos);
+	}
+	else if (hitCount == 1)
+	{
+		playerDamaged1Texture.resized(rect.size).draw(rect.pos);
+	}
+	else if (hitCount == 2)
+	{
+		playerDamaged2Texture.resized(rect.size).draw(rect.pos);
+	}
+	else if (hitCount >= 3)
+	{
+		playerCoreTexture.resized(rect.size).draw(rect.pos);
 	}
 }
 

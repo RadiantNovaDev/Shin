@@ -35,6 +35,6 @@ void Enemy::shoot(Array<EnemyBall>& enemyBalls)
 		double shootX = rect.x + rect.w / 2.0;
 		double shootY = rect.y + rect.h / 2.0;
 		
-		enemyBalls << EnemyBall{ shootX, shootY, 20.0, {0, 100}, true };
+		enemyBalls << EnemyBall{ shootX, shootY, 20.0, {0, 300}, true };
 	}
 }

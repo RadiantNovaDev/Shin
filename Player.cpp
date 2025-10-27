@@ -32,6 +32,6 @@ void Player::shoot(Array<Ball>& balls)
 		double shootX = rect.x + rect.w / 2.0;
 		double shootY = rect.y + rect.h / 2.0;
 		
-		balls << Ball{ shootX, shootY, 20.0, {0,-100}, true };
+		balls << Ball{ shootX, shootY, 20.0, {0,-300}, true };
 	}
 }

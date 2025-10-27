@@ -7,11 +7,14 @@ private:
 	RectF rect;
 	bool isBroken;
 	Texture enemyTexture;
+	int hitCount;
 
 public:
 	Enemy(double x, double y, double w, double h, bool isBroken);
 	void setBroken(bool newStatus);
 	bool getBroken();
+	void incrementHit();
+	int getHitCount() const;
 	void shoot(Array<EnemyBall>& enemyBalls);
 	void draw() const;
 	const RectF& getRect() const;

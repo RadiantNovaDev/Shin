@@ -3,7 +3,7 @@
 #include "EnemyBall.h"
 
 Enemy::Enemy(double x, double y, double w, double h, bool isBroken)
-	:rect(x, y, w, h), isBroken(isBroken), enemyTexture(U"assets/player.png")
+	:rect(x, y, w, h), isBroken(isBroken), enemyTexture(U"assets/player.png"), hitCount(0)
 {
 
 }
@@ -16,6 +16,20 @@ void Enemy::setBroken(bool newStatus)
 bool Enemy::getBroken()
 {
 	return isBroken;
+}
+
+void Enemy::incrementHit()
+{
+	hitCount++;
+	if (hitCount >= 4)
+	{
+		isBroken = true;
+	}
+}
+
+int Enemy::getHitCount() const
+{
+	return hitCount;
 }
 
 void Enemy::draw() const

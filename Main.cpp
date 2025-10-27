@@ -54,14 +54,14 @@ void Main()
 		}
 
 		// Collision detection for player's balls
-		for (auto& ball : balls)
-		{
-			if (isBallHitEnemy(ball, enemy))
+		balls.remove_if([&enemy](const Ball& ball) {
+			if (ball.getCircle().intersects(enemy.getRect()) && !enemy.getBroken())
 			{
-				ball.vanish();
-				enemy.setBroken(true);
+				enemy.incrementHit();
+				return true;  // このBallを削除
 			}
-		}
+			return false;
+		});
 
 		// Remove dead balls
 		balls.remove_if([](const Ball& ball) { return !ball.isAlive(); });

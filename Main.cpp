@@ -18,6 +18,20 @@ void Main()
 	// Initial setting
 	Scene::SetBackground(ColorF{ 0.6, 0.8, 0.7 });
 
+	// フォントの設定（メッセージ表示用）
+	const Font font{ FontMethod::MSDF, 60, Typeface::Heavy };
+	const Font restartFont{ FontMethod::MSDF, 30, Typeface::Medium };
+
+	// ゲーム状態の管理
+	enum class GameState
+	{
+		Playing,
+		Win,
+		Lose
+	};
+
+	GameState gameState = GameState::Playing;
+
 	Player player{ Scene::CenterF().x - 25.0, Scene::Height()*0.9, 50.0, 50.0, {300.0,0} };
 	Array<Ball> balls;
 	Array<EnemyBall> enemyBalls;
@@ -26,69 +40,120 @@ void Main()
 	// Main loop
 	while (System::Update())
 	{
-		// Update and draw player
-		if (!player.getDestroyed())
+		// ゲームプレイ中の処理
+		if (gameState == GameState::Playing)
 		{
-			player.update();
+			// Update and draw player
+			if (!player.getDestroyed())
+			{
+				player.update();
+				player.draw();
+				player.shoot(balls);
+			}
+
+			// Update and draw player's balls
+			for (auto& ball : balls)
+			{
+				ball.update();
+				ball.draw();
+				ball.vanish();
+			}
+
+			// Update and draw enemy balls
+			for (auto& enemyBall : enemyBalls)
+			{
+				enemyBall.update();
+				enemyBall.draw();
+				enemyBall.vanish();
+			}
+
+			// Update and draw enemy
+			enemy.shoot(enemyBalls);
+			if (!enemy.getBroken())
+			{
+				enemy.draw();
+			}
+
+			// Collision detection for player's balls hitting enemy
+			balls.remove_if([&enemy](const Ball& ball) {
+				if (ball.getCircle().intersects(enemy.getRect()) && !enemy.getBroken())
+				{
+					enemy.incrementHit();
+					return true;  // このBallを削除
+				}
+				return false;
+			});
+
+			// Collision detection for enemy's balls hitting player
+			enemyBalls.remove_if([&player](const EnemyBall& enemyBall) {
+				if (enemyBall.getCircle().intersects(player.getRect()) && !player.getDestroyed())
+				{
+					player.incrementHit();
+					return true;  // このEnemyBallを削除
+				}
+				return false;
+			});
+
+			// Remove dead balls
+			balls.remove_if([](const Ball& ball) { return !ball.isAlive(); });
+			enemyBalls.remove_if([](const EnemyBall& enemyBall) { return !enemyBall.isAlive(); });
+
+			// ゲーム状態の更新
+			if (enemy.getBroken())
+			{
+				gameState = GameState::Win;
+			}
+
+			if (player.getDestroyed())
+			{
+				gameState = GameState::Lose;
+			}
+		}
+		else
+		{
+			// Result画面では静止画のみ表示
 			player.draw();
-			player.shoot(balls);
-		}
-
-		// Update and draw player's balls
-		for (auto& ball : balls)
-		{
-			ball.update();
-			ball.draw();
-			ball.vanish();
-		}
-
-		// Update and draw enemy balls
-		for (auto& enemyBall : enemyBalls)
-		{
-			enemyBall.update();
-			enemyBall.draw();
-			enemyBall.vanish();
-		}
-
-		// Update and draw enemy
-		enemy.shoot(enemyBalls);
-		if (!enemy.getBroken())
-		{
-			enemy.draw();
-		}
-
-		// Collision detection for player's balls hitting enemy
-		balls.remove_if([&enemy](const Ball& ball) {
-			if (ball.getCircle().intersects(enemy.getRect()) && !enemy.getBroken())
+			
+			for (const auto& ball : balls)
 			{
-				enemy.incrementHit();
-				return true;  // このBallを削除
+				ball.draw();
 			}
-			return false;
-		});
 
-		// Collision detection for enemy's balls hitting player
-		enemyBalls.remove_if([&player](const EnemyBall& enemyBall) {
-			if (enemyBall.getCircle().intersects(player.getRect()) && !player.getDestroyed())
+			for (const auto& enemyBall : enemyBalls)
 			{
-				player.incrementHit();
-				return true;  // このEnemyBallを削除
+				enemyBall.draw();
 			}
-			return false;
-		});
 
-		// Remove dead balls
-		balls.remove_if([](const Ball& ball) { return !ball.isAlive(); });
-		enemyBalls.remove_if([](const EnemyBall& enemyBall) { return !enemyBall.isAlive(); });
-
-		if (enemy.getBroken())
-		{
-			Print << U"Success!!";
+			if (!enemy.getBroken())
+			{
+				enemy.draw();
+			}
 		}
 
-		if (player.getDestroyed())
+		// ゲーム結果のメッセージ表示
+		if (gameState == GameState::Win)
 		{
-			Print << U"Game Over!!";
+			font(U"YOU WIN!!").drawAt(Scene::Center(), ColorF{ 1.0, 1.0, 0.0 });
+			restartFont(U"Press ENTER to Restart").drawAt(Scene::Center().movedBy(0, 80), ColorF{ 1.0, 1.0, 1.0 });
+		}
+
+		if (gameState == GameState::Lose)
+		{
+			font(U"YOU LOSE...").drawAt(Scene::Center(), ColorF{ 1.0, 0.0, 0.0 });
+			restartFont(U"Press ENTER to Restart").drawAt(Scene::Center().movedBy(0, 80), ColorF{ 1.0, 1.0, 1.0 });
+		}
+
+		// Result画面でEnterキーが押されたらゲームをリスタート
+		if (gameState != GameState::Playing && KeyEnter.down())
+		{
+			// ゲーム状態をリセット
+			gameState = GameState::Playing;
+
+			// オブジェクトを再初期化
+			player = Player{ Scene::CenterF().x - 25.0, Scene::Height()*0.9, 50.0, 50.0, {300.0,0} };
+			balls.clear();
+			enemyBalls.clear();
+			enemy = Enemy{ Scene::CenterF().x - 25.0, 0, 50.0, 50.0, false };
 		}
 	}
 }

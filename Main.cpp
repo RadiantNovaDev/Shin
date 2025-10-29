@@ -37,7 +37,7 @@ void Main()
 	Player player{ Scene::CenterF().x - 25.0, Scene::Height()*0.9, 50.0, 50.0, {300.0,0} };
 	Array<Ball> balls;
 	Array<EnemyBall> enemyBalls;
-	Enemy enemy{ Scene::CenterF().x - 25.0, 0, 50.0, 50.0, false };
+	Enemy enemy{ Scene::CenterF().x - 25.0, 0, 50.0, 50.0, {300.0,0}, false };
 
 	// Main loop
 	while (System::Update())
@@ -82,6 +82,10 @@ void Main()
 			}
 
 			// Update and draw enemy
+			if (!enemy.getBroken())
+			{
+				enemy.update();
+			}
 			enemy.shoot(enemyBalls);
 			if (!enemy.getBroken())
 			{
@@ -167,7 +171,7 @@ void Main()
 			player = Player{ Scene::CenterF().x - 25.0, Scene::Height()*0.9, 50.0, 50.0, {300.0,0} };
 			balls.clear();
 			enemyBalls.clear();
-			enemy = Enemy{ Scene::CenterF().x - 25.0, 0, 50.0, 50.0, false };
+			enemy = Enemy{ Scene::CenterF().x - 25.0, 0, 50.0, 50.0, {300.0,0}, false };
 		}
 	}
 }

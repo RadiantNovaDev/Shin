@@ -5,6 +5,7 @@ class Enemy
 {
 private:
 	RectF rect;
+	Vec2 velocity;
 	bool isBroken;
 	Texture enemyTexture;
 	Texture enemyDamaged1Texture;
@@ -13,7 +14,8 @@ private:
 	int hitCount;
 
 public:
-	Enemy(double x, double y, double w, double h, bool isBroken);
+	Enemy(double x, double y, double w, double h, Vec2 initialVelocity, bool isBroken);
+	void update();
 	void setBroken(bool newStatus);
 	bool getBroken();
 	void incrementHit();

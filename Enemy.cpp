@@ -2,8 +2,8 @@
 #include "Enemy.h"
 #include "EnemyBall.h"
 
-Enemy::Enemy(double x, double y, double w, double h, bool isBroken)
-	:rect(x, y, w, h), isBroken(isBroken), 
+Enemy::Enemy(double x, double y, double w, double h, Vec2 initialVelocity, bool isBroken)
+	:rect(x, y, w, h), velocity(initialVelocity), isBroken(isBroken), 
 	enemyTexture(U"assets/player.png"),
 	enemyDamaged1Texture(U"assets/player_hp_2.png"),
 	enemyDamaged2Texture(U"assets/player_hp_1.png"),
@@ -83,5 +83,17 @@ void Enemy::shoot(Array<EnemyBall>& enemyBalls)
 		{
 			enemyBalls << EnemyBall{ shootX, shootY, 20.0, {0, 300}, true };
 		}
+	}
+}
+
+void Enemy::update()
+{
+	if (KeyA.pressed())
+	{
+		rect.x = Max((rect.x - velocity.x * Scene::DeltaTime()), 0.0);
+	}
+	if (KeyD.pressed())
+	{
+		rect.x = Min((rect.x + velocity.x * Scene::DeltaTime()), Scene::Width() * 1.0 - rect.w);
 	}
 }

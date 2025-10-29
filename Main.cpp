@@ -19,18 +19,20 @@ void Main()
 	Scene::SetBackground(ColorF{ 0.6, 0.8, 0.7 });
 
 	// フォントの設定（メッセージ表示用）
+	const Font titleFont{ FontMethod::MSDF, 80, Typeface::Heavy };
 	const Font font{ FontMethod::MSDF, 60, Typeface::Heavy };
 	const Font restartFont{ FontMethod::MSDF, 30, Typeface::Medium };
 
 	// ゲーム状態の管理
 	enum class GameState
 	{
+		Title,
 		Playing,
 		Win,
 		Lose
 	};
 
-	GameState gameState = GameState::Playing;
+	GameState gameState = GameState::Title;
 
 	Player player{ Scene::CenterF().x - 25.0, Scene::Height()*0.9, 50.0, 50.0, {300.0,0} };
 	Array<Ball> balls;
@@ -40,8 +42,20 @@ void Main()
 	// Main loop
 	while (System::Update())
 	{
+		// タイトル画面の処理
+		if (gameState == GameState::Title)
+		{
+			titleFont(U"芯シューティング").drawAt(Scene::Center(), ColorF{ 0.1, 0.3, 0.8 });
+			restartFont(U"Press ENTER to Start").drawAt(Scene::Center().movedBy(0, 100), ColorF{ 1.0, 1.0, 1.0 });
+
+			// Enterキーでゲームスタート
+			if (KeyEnter.down())
+			{
+				gameState = GameState::Playing;
+			}
+		}
 		// ゲームプレイ中の処理
-		if (gameState == GameState::Playing)
+		else if (gameState == GameState::Playing)
 		{
 			// Update and draw player
 			if (!player.getDestroyed())
@@ -144,7 +158,7 @@ void Main()
 		}
 
 		// Result画面でEnterキーが押されたらゲームをリスタート
-		if (gameState != GameState::Playing && KeyEnter.down())
+		if ((gameState == GameState::Win || gameState == GameState::Lose) && KeyEnter.down())
 		{
 			// ゲーム状態をリセット
 			gameState = GameState::Playing;

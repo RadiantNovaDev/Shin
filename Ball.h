@@ -11,9 +11,11 @@ private:
 	bool isCollided;
 	bool alive;
 	Texture ballTexture;
+	String texturePath;
 
 public:
 	Ball(double x, double y, double r, Vec2 initialVelocity, bool isAlive);
+	Ball(double x, double y, double r, Vec2 initialVelocity, bool isAlive, const String& texturePath);
 
 	void setVelocity(Vec2 newVelocity);
 	Vec2 getVelocity();

@@ -58,7 +58,15 @@ void Player::shoot(Array<Ball>& balls)
 		double shootX = rect.x + rect.w / 2.0;
 		double shootY = rect.y + rect.h / 2.0;
 		
-		balls << Ball{ shootX, shootY, 20.0, {0,-300}, true };
+		// hitCount が 3 の場合は player_core.png を使用（サイズは 50.0）
+		if (hitCount == 3)
+		{
+			balls << Ball{ shootX, shootY, 50.0, {0,-300}, true, U"assets/player_core.png" };
+		}
+		else
+		{
+			balls << Ball{ shootX, shootY, 20.0, {0,-300}, true };
+		}
 	}
 }
 

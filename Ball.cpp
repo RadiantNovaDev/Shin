@@ -2,7 +2,15 @@
 #include "Ball.h"
 
 Ball::Ball(double x, double y, double r, Vec2 initialVelocity, bool initialAlive)
-	: circle(x, y, r), velocity(initialVelocity), alive(initialAlive), ballTexture(U"assets/seed.png")
+	: circle(x, y, r), velocity(initialVelocity), alive(initialAlive), 
+	ballTexture(U"assets/seed.png"), texturePath(U"assets/seed.png")
+{
+
+}
+
+Ball::Ball(double x, double y, double r, Vec2 initialVelocity, bool initialAlive, const String& path)
+	: circle(x, y, r), velocity(initialVelocity), alive(initialAlive), 
+	ballTexture(path), texturePath(path)
 {
 
 }
@@ -53,7 +61,15 @@ void Ball::vanish()
 
 void Ball::draw() const
 {
-	ballTexture.resized(circle.r * 2.0 * 0.5).drawAt(circle.center);
+	// player_core.png の場合はフルサイズ、それ以外は縮小
+	if (texturePath == U"assets/player_core.png")
+	{
+		ballTexture.resized(circle.r * 2.0).drawAt(circle.center);
+	}
+	else
+	{
+		ballTexture.resized(circle.r * 2.0 * 0.5).drawAt(circle.center);
+	}
 }
 
 const Circle& Ball::getCircle() const

@@ -10,9 +10,11 @@ private:
 	Vec2 velocity;
 	bool alive;
 	Texture ballTexture;
+	String texturePath;
 
 public:
 	EnemyBall(double x, double y, double r, Vec2 initialVelocity, bool isAlive);
+	EnemyBall(double x, double y, double r, Vec2 initialVelocity, bool isAlive, const String& texturePath);
 
 	void update();
 	void vanish();

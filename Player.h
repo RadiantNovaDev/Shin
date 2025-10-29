@@ -10,8 +10,12 @@ private:
 	Texture playerDamaged1Texture;
 	Texture playerDamaged2Texture;
 	Texture playerCoreTexture;
+	Array<Texture> explosionTextures;
 	int hitCount;
 	bool isDestroyed;
+	bool isExploding;
+	double explosionTimer;
+	static constexpr double EXPLOSION_FRAME_DURATION = 0.1; // 各フレームの表示時間（秒）
 public:
 	Player(double x, double y, double w, double h, Vec2 initialVelocity);
 	void update();
@@ -22,4 +26,5 @@ public:
 	int getHitCount() const;
 	bool getDestroyed() const;
 	bool isShinMode() const;
+	bool isExplosionFinished() const;
 };

@@ -58,10 +58,10 @@ void Main()
 		else if (gameState == GameState::Playing)
 		{
 			// Update and draw player
+			player.update();
+			player.draw();
 			if (!player.getDestroyed())
 			{
-				player.update();
-				player.draw();
 				player.shoot(balls);
 			}
 
@@ -82,14 +82,11 @@ void Main()
 			}
 
 			// Update and draw enemy
+			enemy.update();
+			enemy.draw();
 			if (!enemy.getBroken())
 			{
-				enemy.update();
-			}
-			enemy.shoot(enemyBalls);
-			if (!enemy.getBroken())
-			{
-				enemy.draw();
+				enemy.shoot(enemyBalls);
 			}
 
 			// Collision detection for player's balls hitting enemy

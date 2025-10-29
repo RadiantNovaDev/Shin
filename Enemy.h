@@ -11,7 +11,11 @@ private:
 	Texture enemyDamaged1Texture;
 	Texture enemyDamaged2Texture;
 	Texture enemyCoreTexture;
+	Array<Texture> explosionTextures;
 	int hitCount;
+	bool isExploding;
+	double explosionTimer;
+	static constexpr double EXPLOSION_FRAME_DURATION = 0.1; // 各フレームの表示時間（秒）
 
 public:
 	Enemy(double x, double y, double w, double h, Vec2 initialVelocity, bool isBroken);
@@ -24,4 +28,5 @@ public:
 	void draw() const;
 	const RectF& getRect() const;
 	bool isShinMode() const;
+	bool isExplosionFinished() const;
 };

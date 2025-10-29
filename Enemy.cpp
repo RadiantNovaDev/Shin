@@ -8,9 +8,13 @@ Enemy::Enemy(double x, double y, double w, double h, Vec2 initialVelocity, bool 
 	enemyDamaged1Texture(U"assets/player_hp_2.png"),
 	enemyDamaged2Texture(U"assets/player_hp_1.png"),
 	enemyCoreTexture(U"assets/player_core.png"), 
-	hitCount(0)
+	hitCount(0), isExploding(false), explosionTimer(0.0)
 {
-
+	// 爆発アニメーション用のテクスチャを読み込み
+	for (int i = 1; i <= 6; ++i)
+	{
+		explosionTextures << Texture(Format(U"assets/explosion", i, U".png"));
+	}
 }
 
 void Enemy::setBroken(bool newStatus)
@@ -28,7 +32,8 @@ void Enemy::incrementHit()
 	hitCount++;
 	if (hitCount >= 4)
 	{
-		isBroken = true;
+		isExploding = true; // 爆発開始
+		explosionTimer = 0.0;
 	}
 }
 
@@ -39,6 +44,17 @@ int Enemy::getHitCount() const
 
 void Enemy::draw() const
 {
+	// 爆発中の場合、爆発アニメーションを描画
+	if (isExploding)
+	{
+		int frameIndex = static_cast<int>(explosionTimer / EXPLOSION_FRAME_DURATION);
+		if (frameIndex < explosionTextures.size())
+		{
+			explosionTextures[frameIndex].resized(Vec2(rect.w, rect.h)).draw(Vec2(rect.x, rect.y));
+		}
+		return;
+	}
+	
 	if (hitCount == 0)
 	{
 		enemyTexture.resized(Vec2(rect.w, rect.h)).draw(Vec2(rect.x, rect.y));
@@ -67,6 +83,11 @@ bool Enemy::isShinMode() const
 	return hitCount == 3;
 }
 
+bool Enemy::isExplosionFinished() const
+{
+	return explosionTimer >= EXPLOSION_FRAME_DURATION * explosionTextures.size();
+}
+
 void Enemy::shoot(Array<EnemyBall>& enemyBalls)
 {
 	if (KeySpace.down())
@@ -88,6 +109,19 @@ void Enemy::shoot(Array<EnemyBall>& enemyBalls)
 
 void Enemy::update()
 {
+	// 爆発中の場合、タイマーを更新
+	if (isExploding)
+	{
+		explosionTimer += Scene::DeltaTime();
+		
+		// 爆発アニメーション終了後に破壊フラグを立てる
+		if (isExplosionFinished())
+		{
+			isBroken = true;
+		}
+		return; // 爆発中は移動しない
+	}
+	
 	// ShinModeの時は移動速度が2倍
 	double speedMultiplier = isShinMode() ? 2.0 : 1.0;
 	

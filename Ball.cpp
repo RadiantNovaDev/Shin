@@ -81,3 +81,8 @@ Circle& Ball::getCircle()
 {
 	return circle;
 }
+
+bool Ball::isShinModeBall() const
+{
+	return texturePath == U"assets/player_core.png";
+}

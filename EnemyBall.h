@@ -20,6 +20,7 @@ public:
 	void vanish();
 	bool isAlive() const;
 	void draw() const;
+	bool isShinModeBall() const;
 	
 	const Circle& getCircle() const;
 	Circle& getCircle();

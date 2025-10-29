@@ -96,7 +96,16 @@ void Main()
 			balls.remove_if([&enemy](const Ball& ball) {
 				if (ball.getCircle().intersects(enemy.getRect()) && !enemy.getBroken())
 				{
-					enemy.incrementHit();
+					// ShinMode弾の場合はhitCountを2増加、通常弾は1増加
+					if (ball.isShinModeBall())
+					{
+						enemy.incrementHit();
+						enemy.incrementHit();
+					}
+					else
+					{
+						enemy.incrementHit();
+					}
 					return true;  // このBallを削除
 				}
 				return false;
@@ -106,7 +115,16 @@ void Main()
 			enemyBalls.remove_if([&player](const EnemyBall& enemyBall) {
 				if (enemyBall.getCircle().intersects(player.getRect()) && !player.getDestroyed())
 				{
-					player.incrementHit();
+					// ShinMode弾の場合はhitCountを2増加、通常弾は1増加
+					if (enemyBall.isShinModeBall())
+					{
+						player.incrementHit();
+						player.incrementHit();
+					}
+					else
+					{
+						player.incrementHit();
+					}
 					return true;  // このEnemyBallを削除
 				}
 				return false;

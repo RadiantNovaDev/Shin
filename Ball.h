@@ -25,6 +25,7 @@ public:
 	bool isBallintersectsWall();
 	bool isAlive() const;
 	void draw() const;
+	bool isShinModeBall() const;
 	
 	// Provide access to the circle for drawing and collision detection
 	const Circle& getCircle() const;

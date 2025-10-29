@@ -21,4 +21,5 @@ public:
 	void shoot(Array<EnemyBall>& enemyBalls);
 	void draw() const;
 	const RectF& getRect() const;
+	bool isShinMode() const;
 };

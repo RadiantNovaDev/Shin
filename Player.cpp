@@ -45,7 +45,7 @@ void Player::draw() const
 	{
 		playerDamaged2Texture.resized(rect.size).draw(rect.pos);
 	}
-	else if (hitCount == 3)
+	else if (isShinMode())
 	{
 		playerCoreTexture.resized(rect.size).draw(rect.pos);
 	}
@@ -58,8 +58,8 @@ void Player::shoot(Array<Ball>& balls)
 		double shootX = rect.x + rect.w / 2.0;
 		double shootY = rect.y + rect.h / 2.0;
 		
-		// hitCount が 3 の場合は player_core.png を使用（サイズは 50.0）
-		if (hitCount == 3)
+		// ShinMode の場合は player_core.png を使用（サイズは 50.0）
+		if (isShinMode())
 		{
 			balls << Ball{ shootX, shootY, 50.0, {0,-300}, true, U"assets/player_core.png" };
 		}
@@ -87,4 +87,9 @@ int Player::getHitCount() const
 bool Player::getDestroyed() const
 {
 	return isDestroyed;
+}
+
+bool Player::isShinMode() const
+{
+	return hitCount == 3;
 }

@@ -51,7 +51,7 @@ void Enemy::draw() const
 	{
 		enemyDamaged2Texture.resized(Vec2(rect.w, rect.h)).draw(Vec2(rect.x, rect.y));
 	}
-	else if (hitCount >= 3)
+	else if (isShinMode())
 	{
 		enemyCoreTexture.resized(Vec2(rect.w, rect.h)).draw(Vec2(rect.x, rect.y));
 	}
@@ -62,6 +62,11 @@ const RectF& Enemy::getRect() const
 	return rect;
 }
 
+bool Enemy::isShinMode() const
+{
+	return hitCount == 3;
+}
+
 void Enemy::shoot(Array<EnemyBall>& enemyBalls)
 {
 	if (KeySpace.down())
@@ -69,8 +74,8 @@ void Enemy::shoot(Array<EnemyBall>& enemyBalls)
 		double shootX = rect.x + rect.w / 2.0;
 		double shootY = rect.y + rect.h / 2.0;
 		
-		// hitCount が 3 の場合は player_core.png を使用（サイズは 50.0）
-		if (hitCount == 3)
+		// ShinMode の場合は player_core.png を使用（サイズは 50.0）
+		if (isShinMode())
 		{
 			enemyBalls << EnemyBall{ shootX, shootY, 50.0, {0, 300}, true, U"assets/player_core.png" };
 		}

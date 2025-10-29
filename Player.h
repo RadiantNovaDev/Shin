@@ -21,4 +21,5 @@ public:
 	void incrementHit();
 	int getHitCount() const;
 	bool getDestroyed() const;
+	bool isShinMode() const;
 };

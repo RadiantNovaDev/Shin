@@ -15,13 +15,16 @@ Player::Player(double x, double y, double w, double h, Vec2 initialVelocity)
 
 void Player::update()
 {
+	// ShinModeの時は移動速度が2倍
+	double speedMultiplier = isShinMode() ? 2.0 : 1.0;
+	
 	if (KeyLeft.pressed())
 	{
-		rect.x = Max((rect.x - velocity.x * Scene::DeltaTime()), 0.0);
+		rect.x = Max((rect.x - velocity.x * speedMultiplier * Scene::DeltaTime()), 0.0);
 	}
 	if (KeyRight.pressed())
 	{
-		rect.x = Min((rect.x + velocity.x * Scene::DeltaTime()), Scene::Width() * 1.0 - rect.w);
+		rect.x = Min((rect.x + velocity.x * speedMultiplier * Scene::DeltaTime()), Scene::Width() * 1.0 - rect.w);
 	}
 }
 

@@ -88,12 +88,15 @@ void Enemy::shoot(Array<EnemyBall>& enemyBalls)
 
 void Enemy::update()
 {
+	// ShinModeの時は移動速度が2倍
+	double speedMultiplier = isShinMode() ? 2.0 : 1.0;
+	
 	if (KeyA.pressed())
 	{
-		rect.x = Max((rect.x - velocity.x * Scene::DeltaTime()), 0.0);
+		rect.x = Max((rect.x - velocity.x * speedMultiplier * Scene::DeltaTime()), 0.0);
 	}
 	if (KeyD.pressed())
 	{
-		rect.x = Min((rect.x + velocity.x * Scene::DeltaTime()), Scene::Width() * 1.0 - rect.w);
+		rect.x = Min((rect.x + velocity.x * speedMultiplier * Scene::DeltaTime()), Scene::Width() * 1.0 - rect.w);
 	}
 }

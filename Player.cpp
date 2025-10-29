@@ -27,6 +27,12 @@ void Player::update()
 
 void Player::draw() const
 {
+	if (isDestroyed)
+	{
+		// 破壊されたら何も描画しない
+		return;
+	}
+
 	if (hitCount == 0)
 	{
 		playerTexture.resized(rect.size).draw(rect.pos);
@@ -39,7 +45,7 @@ void Player::draw() const
 	{
 		playerDamaged2Texture.resized(rect.size).draw(rect.pos);
 	}
-	else if (hitCount >= 3)
+	else if (hitCount == 3)
 	{
 		playerCoreTexture.resized(rect.size).draw(rect.pos);
 	}

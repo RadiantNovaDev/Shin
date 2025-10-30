@@ -48,6 +48,22 @@ void Main()
 			titleFont(U"芯シューティング").drawAt(Scene::Center(), ColorF{ 0.1, 0.3, 0.8 });
 			restartFont(U"Press ENTER to Start").drawAt(Scene::Center().movedBy(0, 100), ColorF{ 1.0, 1.0, 1.0 });
 
+			// ライセンスボタンの表示
+			if (SimpleGUI::Button(U"Licenses", Vec2{ 20, 20 }))
+			{
+				// ライセンス情報を追加
+				LicenseManager::AddLicense
+				({
+					.title = U"Pixel Adventure 1",
+					.copyright = U"Copyright/Attribution Notice: Pixel Frog",
+					.text = U"https://opengameart.org/content/pixel-adventure-1\n"
+							U"Author: Pixel Frog\n"
+							U"License: CC4.0 (Creative Commons Four)"
+				});
+				// ライセンス情報を表示
+				LicenseManager::ShowInBrowser();
+			}
+
 			// Enterキーでゲームスタート
 			if (KeyEnter.down())
 			{

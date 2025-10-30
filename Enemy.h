@@ -16,6 +16,7 @@ private:
 	bool isExploding;
 	double explosionTimer;
 	static constexpr double EXPLOSION_FRAME_DURATION = 0.1; // 各フレームの表示時間（秒）
+	Audio hitSound; // 被弾時の効果音
 
 public:
 	Enemy(double x, double y, double w, double h, Vec2 initialVelocity, bool isBroken);

@@ -8,7 +8,8 @@ Player::Player(double x, double y, double w, double h, Vec2 initialVelocity)
 	playerDamaged1Texture(U"assets/player_hp_2.png"),
 	playerDamaged2Texture(U"assets/player_hp_1.png"),
 	playerCoreTexture(U"assets/player_core.png"), 
-	hitCount(0), isDestroyed(false), isExploding(false), explosionTimer(0.0)
+	hitCount(0), isDestroyed(false), isExploding(false), explosionTimer(0.0),
+	hitSound(U"assets/apple-bite-316785.mp3")
 {
 	// 爆発アニメーション用のテクスチャを読み込み
 	for (int i = 1; i <= 6; ++i)
@@ -104,6 +105,7 @@ void Player::shoot(Array<Ball>& balls)
 void Player::incrementHit()
 {
 	hitCount++;
+	hitSound.play(); // 被弾音を再生
 	if (hitCount >= 4)
 	{
 		isExploding = true; // 爆発開始

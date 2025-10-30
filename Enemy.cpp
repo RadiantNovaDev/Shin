@@ -14,6 +14,7 @@ Enemy::Enemy(double x, double y, double w, double h, Vec2 initialVelocity, bool 
 	shootCooldown(0.0),
 	isDebugMode(false), // デフォルトは自動モード
 	autoShootTimer(0.0),
+	autoShootInterval(1.5), // デフォルトはNormal（1.5秒）
 	moveDirection(1), // 最初は右方向
 	targetX(x),
 	moveChangeTimer(0.0),
@@ -123,6 +124,27 @@ void Enemy::setRandomTarget()
 	targetX = Random(minX, maxX);
 }
 
+void Enemy::setDifficulty(int difficulty)
+{
+	// 難易度に応じて射撃間隔を設定
+	// 0: Easy (2.5秒), 1: Normal (1.5秒), 2: Hard (0.8秒)
+	switch (difficulty)
+	{
+	case 0: // Easy
+		autoShootInterval = 2.5;
+		break;
+	case 1: // Normal
+		autoShootInterval = 1.5;
+		break;
+	case 2: // Hard
+		autoShootInterval = 0.8;
+		break;
+	default:
+		autoShootInterval = 1.5; // デフォルトはNormal
+		break;
+	}
+}
+
 void Enemy::shoot(Array<EnemyBall>& enemyBalls)
 {
 	// クールダウン中は撃てない
@@ -141,7 +163,7 @@ void Enemy::shoot(Array<EnemyBall>& enemyBalls)
 	// 自動モードの場合は一定間隔で自動射撃
 	else
 	{
-		shouldShoot = (autoShootTimer >= AUTO_SHOOT_INTERVAL);
+		shouldShoot = (autoShootTimer >= autoShootInterval);
 		if (shouldShoot)
 		{
 			autoShootTimer = 0.0; // タイマーをリセット

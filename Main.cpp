@@ -22,17 +22,22 @@ void Main()
 	const Font titleFont{ FontMethod::MSDF, 80, Typeface::Heavy };
 	const Font font{ FontMethod::MSDF, 60, Typeface::Heavy };
 	const Font restartFont{ FontMethod::MSDF, 30, Typeface::Medium };
+	const Font difficultyFont{ FontMethod::MSDF, 40, Typeface::Medium };
 
 	// ゲーム状態の管理
 	enum class GameState
 	{
 		Title,
+		Settings,
 		Playing,
 		Win,
 		Lose
 	};
 
 	GameState gameState = GameState::Title;
+	
+	// 難易度設定（0: Easy, 1: Normal, 2: Hard）
+	size_t difficulty = 1; // デフォルトはNormal
 
 	Player player{ Scene::CenterF().x - 25.0, Scene::Height()*0.9, 50.0, 50.0, {300.0,0} };
 	Array<Ball> balls;
@@ -47,6 +52,12 @@ void Main()
 		{
 			titleFont(U"芯シューティング").drawAt(Scene::Center(), ColorF{ 0.1, 0.3, 0.8 });
 			restartFont(U"Press ENTER to Start").drawAt(Scene::Center().movedBy(0, 100), ColorF{ 1.0, 1.0, 1.0 });
+
+			// 設定ボタン
+			if (SimpleGUI::Button(U"設定", Vec2{ Scene::Center().x - 60, Scene::Center().y + 150 }, 120))
+			{
+				gameState = GameState::Settings;
+			}
 
 			// ライセンスボタンの表示
 			if (SimpleGUI::Button(U"Licenses", Vec2{ 20, 20 }))
@@ -68,7 +79,29 @@ void Main()
 			if (KeyEnter.down())
 			{
 				gameState = GameState::Playing;
+				// 難易度を設定
+				enemy.setDifficulty(static_cast<int>(difficulty));
 			}
+		}
+		// 設定画面の処理
+		else if (gameState == GameState::Settings)
+		{
+			titleFont(U"設定").drawAt(Scene::Center().movedBy(0, -150), ColorF{ 0.1, 0.3, 0.8 });
+			
+			// 戻るボタン
+			if (SimpleGUI::Button(U"← 戻る", Vec2{ 20, 20 }, 120))
+			{
+				gameState = GameState::Title;
+			}
+			
+			// 難易度選択
+			difficultyFont(U"難易度").drawAt(Scene::Center().movedBy(0, -50), ColorF{ 0.2, 0.2, 0.2 });
+			
+			// 難易度ラジオボタン
+			const Vec2 radioPos = Scene::Center().movedBy(-50, 20);
+			const Array<String> difficultyOptions = { U"Easy", U"Normal", U"Hard" };
+			
+			SimpleGUI::RadioButtons(difficulty, difficultyOptions, radioPos, 150);
 		}
 		// ゲームプレイ中の処理
 		else if (gameState == GameState::Playing)
@@ -209,6 +242,9 @@ void Main()
 			balls.clear();
 			enemyBalls.clear();
 			enemy = Enemy{ Scene::CenterF().x - 25.0, 0, 50.0, 50.0, {300.0,0}, false };
+			
+			// 難易度を再設定
+			enemy.setDifficulty(static_cast<int>(difficulty));
 		}
 	}
 }

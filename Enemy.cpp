@@ -11,13 +11,22 @@ Enemy::Enemy(double x, double y, double w, double h, Vec2 initialVelocity, bool 
 	hitCount(0), isExploding(false), explosionTimer(0.0),
 	hitSound(U"assets/apple-bite-316785.mp3"),
 	explosionSound(U"assets/explosion-307469.mp3"),
-	shootCooldown(0.0)
+	shootCooldown(0.0),
+	isDebugMode(false), // デフォルトは自動モード
+	autoShootTimer(0.0),
+	moveDirection(1), // 最初は右方向
+	targetX(x),
+	moveChangeTimer(0.0),
+	nextMoveChangeTime(Random(MOVE_CHANGE_INTERVAL_MIN, MOVE_CHANGE_INTERVAL_MAX))
 {
 	// 爆発アニメーション用のテクスチャを読み込み
 	for (int i = 1; i <= 6; ++i)
 	{
 		explosionTextures << Texture(Format(U"assets/explosion", i, U".png"));
 	}
+	
+	// 初期目標位置を設定
+	setRandomTarget();
 }
 
 void Enemy::setBroken(bool newStatus)
@@ -96,6 +105,24 @@ bool Enemy::isExplosionFinished() const
 	return explosionTimer >= EXPLOSION_FRAME_DURATION * explosionTextures.size();
 }
 
+void Enemy::toggleDebugMode()
+{
+	isDebugMode = !isDebugMode;
+}
+
+bool Enemy::getDebugMode() const
+{
+	return isDebugMode;
+}
+
+void Enemy::setRandomTarget()
+{
+	// 画面の幅の10%から90%の範囲でランダムな目標位置を設定
+	double minX = Scene::Width() * 0.1;
+	double maxX = Scene::Width() * 0.9 - rect.w;
+	targetX = Random(minX, maxX);
+}
+
 void Enemy::shoot(Array<EnemyBall>& enemyBalls)
 {
 	// クールダウン中は撃てない
@@ -104,7 +131,24 @@ void Enemy::shoot(Array<EnemyBall>& enemyBalls)
 		return;
 	}
 	
-	if (KeySpace.down())
+	bool shouldShoot = false;
+	
+	// デバッグモードの場合は手動操作
+	if (isDebugMode)
+	{
+		shouldShoot = KeySpace.down();
+	}
+	// 自動モードの場合は一定間隔で自動射撃
+	else
+	{
+		shouldShoot = (autoShootTimer >= AUTO_SHOOT_INTERVAL);
+		if (shouldShoot)
+		{
+			autoShootTimer = 0.0; // タイマーをリセット
+		}
+	}
+	
+	if (shouldShoot)
 	{
 		double shootX = rect.x + rect.w / 2.0;
 		double shootY = rect.y + rect.h / 2.0;
@@ -145,15 +189,63 @@ void Enemy::update()
 		shootCooldown -= Scene::DeltaTime();
 	}
 	
+	// 自動射撃タイマーを更新（自動モードの場合）
+	if (!isDebugMode)
+	{
+		autoShootTimer += Scene::DeltaTime();
+	}
+	
 	// ShinModeの時は移動速度が2倍
 	double speedMultiplier = isShinMode() ? 2.0 : 1.0;
 	
-	if (KeyA.pressed())
+	// デバッグモードの場合は手動操作
+	if (isDebugMode)
 	{
-		rect.x = Max((rect.x - velocity.x * speedMultiplier * Scene::DeltaTime()), 0.0);
+		if (KeyA.pressed())
+		{
+			rect.x = Max((rect.x - velocity.x * speedMultiplier * Scene::DeltaTime()), 0.0);
+		}
+		if (KeyD.pressed())
+		{
+			rect.x = Min((rect.x + velocity.x * speedMultiplier * Scene::DeltaTime()), Scene::Width() * 1.0 - rect.w);
+		}
 	}
-	if (KeyD.pressed())
+	// 自動モードの場合はランダムな動き
+	else
 	{
-		rect.x = Min((rect.x + velocity.x * speedMultiplier * Scene::DeltaTime()), Scene::Width() * 1.0 - rect.w);
+		// 移動パターン変更タイマーを更新
+		moveChangeTimer += Scene::DeltaTime();
+		
+		// 一定時間経過したら新しい目標位置を設定
+		if (moveChangeTimer >= nextMoveChangeTime)
+		{
+			setRandomTarget();
+			moveChangeTimer = 0.0;
+			nextMoveChangeTime = Random(MOVE_CHANGE_INTERVAL_MIN, MOVE_CHANGE_INTERVAL_MAX);
+		}
+		
+		// 目標位置に向かって移動
+		double deltaX = targetX - rect.x;
+		double threshold = 5.0; // 目標に近いと判定する閾値
+		
+		if (Abs(deltaX) > threshold)
+		{
+			// 目標位置に向かって移動
+			int direction = (deltaX > 0) ? 1 : -1;
+			rect.x += direction * velocity.x * speedMultiplier * Scene::DeltaTime();
+			
+			// 画面端の制限
+			rect.x = Clamp(rect.x, 0.0, Scene::Width() - rect.w);
+		}
+		else
+		{
+			// 目標位置に到達したら、その場で少し待つか新しい目標を設定
+			if (moveChangeTimer > 0.5) // 少なくとも0.5秒はその場に留まる
+			{
+				setRandomTarget();
+				moveChangeTimer = 0.0;
+				nextMoveChangeTime = Random(MOVE_CHANGE_INTERVAL_MIN, MOVE_CHANGE_INTERVAL_MAX);
+			}
+		}
 	}
 }

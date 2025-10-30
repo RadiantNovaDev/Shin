@@ -73,6 +73,12 @@ void Main()
 		// ゲームプレイ中の処理
 		else if (gameState == GameState::Playing)
 		{
+			// Qキーでデバッグモードを切り替え
+			if (KeyQ.down())
+			{
+				enemy.toggleDebugMode();
+			}
+			
 			// Update and draw player
 			player.update();
 			player.draw();

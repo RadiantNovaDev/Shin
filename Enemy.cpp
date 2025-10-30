@@ -10,7 +10,8 @@ Enemy::Enemy(double x, double y, double w, double h, Vec2 initialVelocity, bool 
 	enemyCoreTexture(U"assets/player_core.png"), 
 	hitCount(0), isExploding(false), explosionTimer(0.0),
 	hitSound(U"assets/apple-bite-316785.mp3"),
-	explosionSound(U"assets/explosion-307469.mp3")
+	explosionSound(U"assets/explosion-307469.mp3"),
+	shootCooldown(0.0)
 {
 	// 爆発アニメーション用のテクスチャを読み込み
 	for (int i = 1; i <= 6; ++i)
@@ -97,6 +98,12 @@ bool Enemy::isExplosionFinished() const
 
 void Enemy::shoot(Array<EnemyBall>& enemyBalls)
 {
+	// クールダウン中は撃てない
+	if (shootCooldown > 0.0)
+	{
+		return;
+	}
+	
 	if (KeySpace.down())
 	{
 		double shootX = rect.x + rect.w / 2.0;
@@ -111,6 +118,9 @@ void Enemy::shoot(Array<EnemyBall>& enemyBalls)
 		{
 			enemyBalls << EnemyBall{ shootX, shootY, 20.0, {0, 300}, true };
 		}
+		
+		// クールダウンを設定
+		shootCooldown = SHOOT_COOLDOWN_TIME;
 	}
 }
 
@@ -127,6 +137,12 @@ void Enemy::update()
 			isBroken = true;
 		}
 		return; // 爆発中は移動しない
+	}
+	
+	// クールダウンタイマーを更新
+	if (shootCooldown > 0.0)
+	{
+		shootCooldown -= Scene::DeltaTime();
 	}
 	
 	// ShinModeの時は移動速度が2倍

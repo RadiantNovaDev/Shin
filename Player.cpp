@@ -10,7 +10,8 @@ Player::Player(double x, double y, double w, double h, Vec2 initialVelocity)
 	playerCoreTexture(U"assets/player_core.png"), 
 	hitCount(0), isDestroyed(false), isExploding(false), explosionTimer(0.0),
 	hitSound(U"assets/apple-bite-316785.mp3"),
-	explosionSound(U"assets/explosion-307469.mp3")
+	explosionSound(U"assets/explosion-307469.mp3"),
+	shootCooldown(0.0)
 {
 	// 爆発アニメーション用のテクスチャを読み込み
 	for (int i = 1; i <= 6; ++i)
@@ -32,6 +33,12 @@ void Player::update()
 			isDestroyed = true;
 		}
 		return; // 爆発中は移動しない
+	}
+	
+	// クールダウンタイマーを更新
+	if (shootCooldown > 0.0)
+	{
+		shootCooldown -= Scene::DeltaTime();
 	}
 	
 	// ShinModeの時は移動速度が2倍
@@ -86,6 +93,12 @@ void Player::draw() const
 
 void Player::shoot(Array<Ball>& balls)
 {
+	// クールダウン中は撃てない
+	if (shootCooldown > 0.0)
+	{
+		return;
+	}
+	
 	if (KeyEnter.down())
 	{
 		double shootX = rect.x + rect.w / 2.0;
@@ -100,6 +113,9 @@ void Player::shoot(Array<Ball>& balls)
 		{
 			balls << Ball{ shootX, shootY, 20.0, {0,-300}, true };
 		}
+		
+		// クールダウンを設定
+		shootCooldown = SHOOT_COOLDOWN_TIME;
 	}
 }
 

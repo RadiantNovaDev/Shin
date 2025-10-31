@@ -30,6 +30,7 @@ void Main()
 		Title,
 		Settings,
 		Playing,
+		Paused,
 		Win,
 		Lose
 	};
@@ -105,6 +106,12 @@ void Main()
 		// ゲームプレイ中の処理
 		else if (gameState == GameState::Playing)
 		{
+			// Enterキーでポーズ画面へ
+			if (KeyEnter.down())
+			{
+				gameState = GameState::Paused;
+			}
+			
 			// Qキーでデバッグモードを切り替え
 			if (KeyQ.down())
 			{
@@ -194,6 +201,56 @@ void Main()
 			if (player.getDestroyed())
 			{
 				gameState = GameState::Lose;
+			}
+		}
+		// ポーズ画面の処理
+		else if (gameState == GameState::Paused)
+		{
+			// ゲーム画面を背景として表示（静止画）
+			player.draw();
+			
+			for (const auto& ball : balls)
+			{
+				ball.draw();
+			}
+
+			for (const auto& enemyBall : enemyBalls)
+			{
+				enemyBall.draw();
+			}
+
+			if (!enemy.getBroken())
+			{
+				enemy.draw();
+			}
+			
+			// 半透明の黒いオーバーレイ
+			Scene::Rect().draw(ColorF{ 0.0, 0.0, 0.0, 0.5 });
+			
+			// ポーズ画面のUI
+			font(U"PAUSE").drawAt(Scene::Center(), ColorF{ 1.0, 1.0, 1.0 });
+			
+			// ボタンの配置
+			const Vec2 buttonY = Scene::Center().movedBy(0, 100);
+			const double buttonWidth = 200;
+			const double buttonSpacing = 220;
+			
+			// 再開ボタン
+			if (SimpleGUI::Button(U"再開", Vec2{ buttonY.x - buttonSpacing, buttonY.y - 20 }, buttonWidth))
+			{
+				gameState = GameState::Playing;
+			}
+			
+			// タイトル画面へ戻るボタン
+			if (SimpleGUI::Button(U"タイトル画面へ戻る", Vec2{ buttonY.x + buttonSpacing - buttonWidth, buttonY.y - 20 }, buttonWidth))
+			{
+				// ゲーム状態をリセット
+				player = Player{ Scene::CenterF().x - 25.0, Scene::Height()*0.9, 50.0, 50.0, {300.0,0} };
+				balls.clear();
+				enemyBalls.clear();
+				enemy = Enemy{ Scene::CenterF().x - 25.0, 0, 50.0, 50.0, {300.0,0}, false };
+				
+				gameState = GameState::Title;
 			}
 		}
 		else

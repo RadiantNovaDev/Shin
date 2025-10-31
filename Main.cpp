@@ -51,7 +51,14 @@ void Main()
 		if (gameState == GameState::Title)
 		{
 			titleFont(U"芯シューティング").drawAt(Scene::Center(), ColorF{ 1.0, 1.0, 1.0 });
-			restartFont(U"Press ENTER to Start").drawAt(Scene::Center().movedBy(0, 100), ColorF{ 1.0, 1.0, 1.0 });
+			
+			// スタートボタン
+			if (SimpleGUI::Button(U"スタート", Vec2{ Scene::Center().x - 75, Scene::Center().y + 100 }, 150))
+			{
+				gameState = GameState::Playing;
+				// 難易度を設定
+				enemy.setDifficulty(static_cast<int>(difficulty));
+			}
 
 			// 設定ボタン
 			if (SimpleGUI::Button(U"設定", Vec2{ Scene::Center().x - 60, Scene::Center().y + 150 }, 120))
@@ -73,14 +80,6 @@ void Main()
 				});
 				// ライセンス情報を表示
 				LicenseManager::ShowInBrowser();
-			}
-
-			// Enterキーでゲームスタート
-			if (KeyEnter.down())
-			{
-				gameState = GameState::Playing;
-				// 難易度を設定
-				enemy.setDifficulty(static_cast<int>(difficulty));
 			}
 		}
 		// 設定画面の処理

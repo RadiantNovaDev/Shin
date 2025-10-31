@@ -44,11 +44,11 @@ void Player::update()
 	// ShinModeの時は移動速度が2倍
 	double speedMultiplier = isShinMode() ? 2.0 : 1.0;
 	
-	if (KeyLeft.pressed())
+	if (KeyA.pressed())
 	{
 		rect.x = Max((rect.x - velocity.x * speedMultiplier * Scene::DeltaTime()), 0.0);
 	}
-	if (KeyRight.pressed())
+	if (KeyD.pressed())
 	{
 		rect.x = Min((rect.x + velocity.x * speedMultiplier * Scene::DeltaTime()), Scene::Width() * 1.0 - rect.w);
 	}
@@ -99,7 +99,7 @@ void Player::shoot(Array<Ball>& balls)
 		return;
 	}
 	
-	if (KeyEnter.down())
+	if (KeySpace.down())
 	{
 		double shootX = rect.x + rect.w / 2.0;
 		double shootY = rect.y + rect.h / 2.0;

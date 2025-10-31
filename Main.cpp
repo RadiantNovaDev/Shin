@@ -50,7 +50,7 @@ void Main()
 		// タイトル画面の処理
 		if (gameState == GameState::Title)
 		{
-			titleFont(U"芯シューティング").drawAt(Scene::Center(), ColorF{ 0.1, 0.3, 0.8 });
+			titleFont(U"芯シューティング").drawAt(Scene::Center(), ColorF{ 1.0, 1.0, 1.0 });
 			restartFont(U"Press ENTER to Start").drawAt(Scene::Center().movedBy(0, 100), ColorF{ 1.0, 1.0, 1.0 });
 
 			// 設定ボタン
@@ -86,7 +86,7 @@ void Main()
 		// 設定画面の処理
 		else if (gameState == GameState::Settings)
 		{
-			titleFont(U"設定").drawAt(Scene::Center().movedBy(0, -150), ColorF{ 0.1, 0.3, 0.8 });
+			titleFont(U"設定").drawAt(Scene::Center().movedBy(0, -150), ColorF{ 1.0, 1.0, 1.0 });
 			
 			// 戻るボタン
 			if (SimpleGUI::Button(U"← 戻る", Vec2{ 20, 20 }, 120))
@@ -94,7 +94,7 @@ void Main()
 				gameState = GameState::Title;
 			}
 			
-			// 難易度選択
+			// 難易度設定
 			difficultyFont(U"難易度").drawAt(Scene::Center().movedBy(0, -50), ColorF{ 0.2, 0.2, 0.2 });
 			
 			// 難易度ラジオボタン
@@ -222,29 +222,77 @@ void Main()
 		if (gameState == GameState::Win)
 		{
 			font(U"YOU WIN!!").drawAt(Scene::Center(), ColorF{ 1.0, 1.0, 0.0 });
-			restartFont(U"Press ENTER to Restart").drawAt(Scene::Center().movedBy(0, 80), ColorF{ 1.0, 1.0, 1.0 });
+			
+			// ボタンの配置
+			const Vec2 buttonY = Scene::Center().movedBy(0, 80);
+			const double buttonWidth = 200;
+			const double buttonSpacing = 220;
+			
+			// タイトル画面に戻るボタン
+			if (SimpleGUI::Button(U"タイトル画面に戻る", Vec2{ buttonY.x - buttonSpacing, buttonY.y - 20 }, buttonWidth))
+			{
+				// ゲーム状態をリセット
+				player = Player{ Scene::CenterF().x - 25.0, Scene::Height()*0.9, 50.0, 50.0, {300.0,0} };
+				balls.clear();
+				enemyBalls.clear();
+				enemy = Enemy{ Scene::CenterF().x - 25.0, 0, 50.0, 50.0, {300.0,0}, false };
+				
+				gameState = GameState::Title;
+			}
+			
+			// もう一度プレイするボタン
+			if (SimpleGUI::Button(U"もう一度プレイする", Vec2{ buttonY.x + buttonSpacing - buttonWidth, buttonY.y - 20 }, buttonWidth))
+			{
+				// ゲーム状態をリセット
+				gameState = GameState::Playing;
+
+				// オブジェクトを再初期化
+				player = Player{ Scene::CenterF().x - 25.0, Scene::Height()*0.9, 50.0, 50.0, {300.0,0} };
+				balls.clear();
+				enemyBalls.clear();
+				enemy = Enemy{ Scene::CenterF().x - 25.0, 0, 50.0, 50.0, {300.0,0}, false };
+				
+				// 難易度を再設定
+				enemy.setDifficulty(static_cast<int>(difficulty));
+			}
 		}
 
 		if (gameState == GameState::Lose)
 		{
 			font(U"YOU LOSE...").drawAt(Scene::Center(), ColorF{ 1.0, 0.0, 0.0 });
-			restartFont(U"Press ENTER to Restart").drawAt(Scene::Center().movedBy(0, 80), ColorF{ 1.0, 1.0, 1.0 });
-		}
-
-		// Result画面でEnterキーが押されたらゲームをリスタート
-		if ((gameState == GameState::Win || gameState == GameState::Lose) && KeyEnter.down())
-		{
-			// ゲーム状態をリセット
-			gameState = GameState::Playing;
-
-			// オブジェクトを再初期化
-			player = Player{ Scene::CenterF().x - 25.0, Scene::Height()*0.9, 50.0, 50.0, {300.0,0} };
-			balls.clear();
-			enemyBalls.clear();
-			enemy = Enemy{ Scene::CenterF().x - 25.0, 0, 50.0, 50.0, {300.0,0}, false };
 			
-			// 難易度を再設定
-			enemy.setDifficulty(static_cast<int>(difficulty));
+			// ボタンの配置
+			const Vec2 buttonY = Scene::Center().movedBy(0, 80);
+			const double buttonWidth = 200;
+			const double buttonSpacing = 220;
+			
+			// タイトル画面に戻るボタン
+			if (SimpleGUI::Button(U"タイトル画面に戻る", Vec2{ buttonY.x - buttonSpacing, buttonY.y - 20 }, buttonWidth))
+			{
+				// ゲーム状態をリセット
+				player = Player{ Scene::CenterF().x - 25.0, Scene::Height()*0.9, 50.0, 50.0, {300.0,0} };
+				balls.clear();
+				enemyBalls.clear();
+				enemy = Enemy{ Scene::CenterF().x - 25.0, 0, 50.0, 50.0, {300.0,0}, false };
+				
+				gameState = GameState::Title;
+			}
+			
+			// もう一度プレイするボタン
+			if (SimpleGUI::Button(U"もう一度プレイする", Vec2{ buttonY.x + buttonSpacing - buttonWidth, buttonY.y - 20 }, buttonWidth))
+			{
+				// ゲーム状態をリセット
+				gameState = GameState::Playing;
+
+				// オブジェクトを再初期化
+				player = Player{ Scene::CenterF().x - 25.0, Scene::Height()*0.9, 50.0, 50.0, {300.0,0} };
+				balls.clear();
+				enemyBalls.clear();
+				enemy = Enemy{ Scene::CenterF().x - 25.0, 0, 50.0, 50.0, {300.0,0}, false };
+				
+				// 難易度を再設定
+				enemy.setDifficulty(static_cast<int>(difficulty));
+			}
 		}
 	}
 }

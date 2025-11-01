@@ -28,6 +28,7 @@ void Main()
 	enum class GameState
 	{
 		Title,
+		HowToPlay,
 		Settings,
 		Playing,
 		Paused,
@@ -39,6 +40,15 @@ void Main()
 	
 	// 難易度設定（0: Easy, 1: Normal, 2: Hard）
 	size_t difficulty = 1; // デフォルトはNormal
+	
+	// 遊び方画面の画像インデックス
+	int howToPlayImageIndex = 0;
+	
+	// 遊び方画像を読み込み
+	Array<Texture> howToPlayTextures;
+	howToPlayTextures << Texture(U"assets/HowToPlay1.png");
+	howToPlayTextures << Texture(U"assets/HowToPlay2.png");
+	howToPlayTextures << Texture(U"assets/HowToPlay3.png");
 
 	Player player{ Scene::CenterF().x - 25.0, Scene::Height()*0.9, 50.0, 50.0, {300.0,0} };
 	Array<Ball> balls;
@@ -61,8 +71,14 @@ void Main()
 				enemy.setDifficulty(static_cast<int>(difficulty));
 			}
 
+			// 遊び方ボタン
+			if (SimpleGUI::Button(U"遊び方", Vec2{ Scene::Center().x - 60, Scene::Center().y + 150 }, 120))
+			{
+				gameState = GameState::HowToPlay;
+			}
+
 			// 設定ボタン
-			if (SimpleGUI::Button(U"設定", Vec2{ Scene::Center().x - 60, Scene::Center().y + 150 }, 120))
+			if (SimpleGUI::Button(U"設定", Vec2{ Scene::Center().x - 60, Scene::Center().y + 200 }, 120))
 			{
 				gameState = GameState::Settings;
 			}
@@ -89,6 +105,97 @@ void Main()
 				gameState = GameState::Playing;
 				// 難易度を設定
 				enemy.setDifficulty(static_cast<int>(difficulty));
+			}
+		}
+		// 遊び方画面の処理
+		else if (gameState == GameState::HowToPlay)
+		{
+			titleFont(U"遊び方").drawAt(Scene::Center().movedBy(0, -200), ColorF{ 1.0, 1.0, 1.0 });
+			
+			// 戻るボタン
+			if (SimpleGUI::Button(U"← 戻る", Vec2{ 20, 20 }, 120))
+			{
+				gameState = GameState::Title;
+				howToPlayImageIndex = 0; // 画像インデックスをリセット
+			}
+			
+			// 画像を表示
+			Vec2 displayPos;
+			Vec2 displaySize;
+			if (howToPlayImageIndex < howToPlayTextures.size())
+			{
+				const Texture& currentTexture = howToPlayTextures[howToPlayImageIndex];
+				
+				// 画像を画面中央に配置（適切なサイズにリサイズ）
+				const double maxWidth = Scene::Width() * 0.8;
+				const double maxHeight = Scene::Height() * 0.6;
+				const Vec2 textureSize = currentTexture.size();
+				
+				// アスペクト比を保持してリサイズ
+				double scale = Min(maxWidth / textureSize.x, maxHeight / textureSize.y);
+				displaySize = textureSize * scale;
+				displayPos = Scene::Center().movedBy(-displaySize.x / 2, -displaySize.y / 2 + 50);
+				
+				currentTexture.resized(displaySize).draw(displayPos);
+				
+				// 画像番号を表示
+				restartFont(Format(howToPlayImageIndex + 1, U" / ", howToPlayTextures.size()))
+					.drawAt(Scene::Center().movedBy(0, Scene::Height() * 0.42), ColorF{ 1.0, 1.0, 1.0 });
+			}
+			
+			// 画像のクリック判定
+			if (MouseL.down() && howToPlayImageIndex < howToPlayTextures.size())
+			{
+				// 画像の領域を定義
+				RectF imageRect(displayPos, displaySize);
+				
+				// マウスカーソルが画像の上にあるかチェック
+				if (imageRect.contains(Cursor::Pos()))
+				{
+					// 画像の中央X座標
+					double centerX = displayPos.x + displaySize.x / 2;
+					
+					// カーソルが画像の左半分にある場合
+					if (Cursor::Pos().x < centerX)
+					{
+						// 前の画像へ
+						howToPlayImageIndex--;
+						if (howToPlayImageIndex < 0)
+						{
+							howToPlayImageIndex = 0; // 最初の画像で止まる
+						}
+					}
+					// カーソルが画像の右半分にある場合
+					else
+					{
+						// 次の画像へ
+						howToPlayImageIndex++;
+						if (howToPlayImageIndex >= howToPlayTextures.size())
+						{
+							howToPlayImageIndex = howToPlayTextures.size() - 1; // 最後の画像で止まる
+						}
+					}
+				}
+			}
+			
+			// 右キーで次の画像へ
+			if (KeyRight.down())
+			{
+				howToPlayImageIndex++;
+				if (howToPlayImageIndex >= howToPlayTextures.size())
+				{
+					howToPlayImageIndex = howToPlayTextures.size() - 1; // 最後の画像で止まる
+				}
+			}
+			
+			// 左キーで前の画像へ
+			if (KeyLeft.down())
+			{
+				howToPlayImageIndex--;
+				if (howToPlayImageIndex < 0)
+				{
+					howToPlayImageIndex = 0; // 最初の画像で止まる
+				}
 			}
 		}
 		// 設定画面の処理

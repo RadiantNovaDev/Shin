@@ -38,13 +38,55 @@ void TitleScene::update()
 	if (SimpleGUI::Button(U"Licenses", Vec2{ 20, 20 }))
 	{
 		// ライセンス情報を追加
+// 画像アセット
 		LicenseManager::AddLicense
 		({
 			.title = U"Pixel Adventure 1",
 			.copyright = U"Copyright/Attribution Notice: Pixel Frog",
 			.text = U"https://opengameart.org/content/pixel-adventure-1\n"
 					U"Author: Pixel Frog\n"
-					U"License: CC4.0 (Creative Commons Four)"
+					U"License: CC-BY 4.0 (Creative Commons Attribution 4.0 International)\n"
+					U"Used files: player.png\n"
+					U"Modified: Yes"
+		});
+
+		LicenseManager::AddLicense
+		({
+			.title = U"Explosion 3",
+			.copyright = U"Copyright/Attribution Notice: Sogomn",
+			.text = U"https://opengameart.org/content/explosion-3\n"
+					U"Author: Sogomn\n"
+					U"License: CC0 (Public Domain)\n"
+					U"Used files: explosion.png"
+		});
+
+		LicenseManager::AddLicense
+		({
+			.title = U"Farming Crops 16x16",
+			.copyright = U"Copyright/Attribution Notice: josehzz",
+			.text = U"https://opengameart.org/content/farming-crops-16x16\n"
+					U"Author: josehzz\n"
+					U"License: CC0 (Public Domain)\n"
+					U"Used files: seed.png"
+		});
+
+		// 音声アセット
+		LicenseManager::AddLicense
+		({
+			.title = U"Apple Bite Sound Effect",
+			.copyright = U"Copyright/Attribution Notice: Pixabay",
+			.text = U"https://pixabay.com/sound-effects/apple-bite-316785/\n"
+					U"Source: Pixabay\n"
+					U"License: Pixabay Content License (Free to use)"
+		});
+
+		LicenseManager::AddLicense
+		({
+			.title = U"Explosion Sound Effect",
+			.copyright = U"Copyright/Attribution Notice: Pixabay",
+			.text = U"https://pixabay.com/sound-effects/explosion-307469/\n"
+					U"Source: Pixabay\n"
+					U"License: Pixabay Content License (Free to use)"
 		});
 		// ライセンス情報を表示
 		LicenseManager::ShowInBrowser();

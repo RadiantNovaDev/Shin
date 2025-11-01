@@ -29,7 +29,6 @@ bool EnemyBall::isAlive() const
 
 void EnemyBall::vanish()
 {
-	// Check if the ball is out of screen bounds
 	if (circle.x <= 0 || (Scene::Width() <= circle.x))
 	{
 		alive = false;
@@ -42,7 +41,6 @@ void EnemyBall::vanish()
 
 void EnemyBall::draw() const
 {
-	// player_core.png の場合はフルサイズ、それ以外は縮小
 	if (texturePath == U"assets/player_core.png")
 	{
 		ballTexture.resized(circle.r * 2.0).drawAt(circle.center);
@@ -54,11 +52,6 @@ void EnemyBall::draw() const
 }
 
 const Circle& EnemyBall::getCircle() const
-{
-	return circle;
-}
-
-Circle& EnemyBall::getCircle()
 {
 	return circle;
 }

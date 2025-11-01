@@ -33,7 +33,6 @@ void Ball::update()
 
 bool Ball::isBallintersectsWall()
 {
-	// Collision detection of balls
 	if (circle.x <= 0 || (Scene::Width() <= circle.x))
 	{
 		return true;
@@ -61,7 +60,6 @@ void Ball::vanish()
 
 void Ball::draw() const
 {
-	// player_core.png の場合はフルサイズ、それ以外は縮小
 	if (texturePath == U"assets/player_core.png")
 	{
 		ballTexture.resized(circle.r * 2.0).drawAt(circle.center);
@@ -73,11 +71,6 @@ void Ball::draw() const
 }
 
 const Circle& Ball::getCircle() const
-{
-	return circle;
-}
-
-Circle& Ball::getCircle()
 {
 	return circle;
 }

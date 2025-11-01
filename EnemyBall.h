@@ -23,7 +23,6 @@ public:
 	bool isShinModeBall() const;
 	
 	const Circle& getCircle() const;
-	Circle& getCircle();
 };
 
 #endif // ENEMYBALL_H

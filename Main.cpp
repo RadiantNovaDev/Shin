@@ -15,7 +15,6 @@ bool isBallHitEnemy(Ball& ball, Enemy& enemy)
 
 void Main()
 {
-	// Initial setting
 	Scene::SetBackground(ColorF{ 0.6, 0.8, 0.7 });
 
 	// フォントの設定（メッセージ表示用）
@@ -55,7 +54,7 @@ void Main()
 	Array<EnemyBall> enemyBalls;
 	Enemy enemy{ Scene::CenterF().x - 25.0, 0, 50.0, 50.0, {300.0,0}, false };
 
-	// Main loop
+	// メインループ
 	while (System::Update())
 	{
 		// タイトル画面の処理
@@ -119,7 +118,6 @@ void Main()
 				howToPlayImageIndex = 0; // 画像インデックスをリセット
 			}
 			
-			// 画像を表示
 			Vec2 displayPos;
 			Vec2 displaySize;
 			if (howToPlayImageIndex < howToPlayTextures.size())
@@ -149,10 +147,8 @@ void Main()
 				// 画像の領域を定義
 				RectF imageRect(displayPos, displaySize);
 				
-				// マウスカーソルが画像の上にあるかチェック
 				if (imageRect.contains(Cursor::Pos()))
 				{
-					// 画像の中央X座標
 					double centerX = displayPos.x + displaySize.x / 2;
 					
 					// カーソルが画像の左半分にある場合
@@ -227,7 +223,7 @@ void Main()
 				gameState = GameState::Paused;
 			}
 			
-			// Update and draw player
+			// プレイヤーの更新と描画
 			player.update();
 			player.draw();
 			if (!player.getDestroyed())
@@ -235,7 +231,7 @@ void Main()
 				player.shoot(balls);
 			}
 
-			// Update and draw player's balls
+			// プレイヤーの弾の更新と描画
 			for (auto& ball : balls)
 			{
 				ball.update();
@@ -243,7 +239,7 @@ void Main()
 				ball.vanish();
 			}
 
-			// Update and draw enemy balls
+			// 敵の弾の更新と描画
 			for (auto& enemyBall : enemyBalls)
 			{
 				enemyBall.update();
@@ -251,7 +247,7 @@ void Main()
 				enemyBall.vanish();
 			}
 
-			// Update and draw enemy
+			// 敵の更新と描画
 			enemy.update();
 			enemy.draw();
 			if (!enemy.getBroken())
@@ -259,7 +255,7 @@ void Main()
 				enemy.shoot(enemyBalls);
 			}
 
-			// Collision detection for player's balls hitting enemy
+			// プレイヤーの弾が敵に当たった時の衝突判定
 			balls.remove_if([&enemy](const Ball& ball) {
 				if (ball.getCircle().intersects(enemy.getRect()) && !enemy.getBroken())
 				{
@@ -273,12 +269,12 @@ void Main()
 					{
 						enemy.incrementHit();
 					}
-					return true;  // このBallを削除
+					return true;  // この弾を削除
 				}
 				return false;
 			});
 
-			// Collision detection for enemy's balls hitting player
+			// 敵の弾がプレイヤーに当たった時の衝突判定
 			enemyBalls.remove_if([&player](const EnemyBall& enemyBall) {
 				if (enemyBall.getCircle().intersects(player.getRect()) && !player.getDestroyed())
 				{
@@ -292,12 +288,12 @@ void Main()
 					{
 						player.incrementHit();
 					}
-					return true;  // このEnemyBallを削除
+					return true;  // この弾を削除
 				}
 				return false;
 			});
 
-			// Remove dead balls
+			// 消滅した弾を削除
 			balls.remove_if([](const Ball& ball) { return !ball.isAlive(); });
 			enemyBalls.remove_if([](const EnemyBall& enemyBall) { return !enemyBall.isAlive(); });
 
@@ -364,7 +360,7 @@ void Main()
 		}
 		else
 		{
-			// Result画面では静止画のみ表示
+			// 結果画面では静止画のみ表示
 			player.draw();
 			
 			for (const auto& ball : balls)

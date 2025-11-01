@@ -8,7 +8,6 @@ class Ball
 private:
 	Circle circle;
 	Vec2 velocity;
-	bool isCollided;
 	bool alive;
 	Texture ballTexture;
 	String texturePath;
@@ -27,9 +26,7 @@ public:
 	void draw() const;
 	bool isShinModeBall() const;
 	
-	// Provide access to the circle for drawing and collision detection
 	const Circle& getCircle() const;
-	Circle& getCircle();
 };
 
 #endif // BALL_H

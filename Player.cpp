@@ -107,7 +107,7 @@ void Player::shoot(Array<Ball>& balls)
 		double shootX = rect.x + rect.w / 2.0;
 		double shootY = rect.y + rect.h / 2.0;
 		
-		// ShinMode の場合は player_core.png を使用（サイズは 50.0）
+		// ShinMode の場合は player_core.png を使用
 		if (isShinMode())
 		{
 			balls << Ball{ shootX, shootY, 50.0, {0,-300}, true, U"assets/player_core.png" };

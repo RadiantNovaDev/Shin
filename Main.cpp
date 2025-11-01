@@ -82,6 +82,14 @@ void Main()
 				// ライセンス情報を表示
 				LicenseManager::ShowInBrowser();
 			}
+			
+			// Enterキーでもゲームスタート
+			if (KeyEnter.down())
+			{
+				gameState = GameState::Playing;
+				// 難易度を設定
+				enemy.setDifficulty(static_cast<int>(difficulty));
+			}
 		}
 		// 設定画面の処理
 		else if (gameState == GameState::Settings)
@@ -106,16 +114,10 @@ void Main()
 		// ゲームプレイ中の処理
 		else if (gameState == GameState::Playing)
 		{
-			// Enterキーでポーズ画面へ
-			if (KeyEnter.down())
+			// Pキーでポーズ画面へ
+			if (KeyP.down())
 			{
 				gameState = GameState::Paused;
-			}
-			
-			// Qキーでデバッグモードを切り替え
-			if (KeyQ.down())
-			{
-				enemy.toggleDebugMode();
 			}
 			
 			// Update and draw player

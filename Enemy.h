@@ -20,7 +20,6 @@ private:
 	Audio explosionSound; // 爆発時の効果音
 	double shootCooldown; // 射撃のクールダウン時間
 	static constexpr double SHOOT_COOLDOWN_TIME = 0.3; // クールダウン時間（秒）
-	bool isDebugMode; // デバッグモード（手動操作）かどうか
 	double autoShootTimer; // 自動射撃用のタイマー
 	double autoShootInterval; // 自動射撃の間隔（秒）- 難易度によって変更
 	int moveDirection; // 自動移動の方向（-1: 左, 1: 右）
@@ -42,8 +41,6 @@ public:
 	const RectF& getRect() const;
 	bool isShinMode() const;
 	bool isExplosionFinished() const;
-	void toggleDebugMode(); // デバッグモードの切り替え
-	bool getDebugMode() const; // デバッグモードの取得
 	void setDifficulty(int difficulty); // 難易度設定（0: Easy, 1: Normal, 2: Hard）
 private:
 	void setRandomTarget(); // ランダムな目標位置を設定

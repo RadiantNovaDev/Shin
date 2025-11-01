@@ -1,0 +1,74 @@
+﻿#include "TitleScene.h"
+
+TitleScene::TitleScene(size_t& diff)
+	: titleFont(FontMethod::MSDF, 80, Typeface::Heavy)
+	, buttonFont(FontMethod::MSDF, 30, Typeface::Medium)
+	, nextState(GameState::Title)
+	, stateChanged(false)
+	, difficulty(diff)
+{
+}
+
+void TitleScene::update()
+{
+	stateChanged = false;
+	
+	// スタートボタン
+	if (SimpleGUI::Button(U"スタート", Vec2{ Scene::Center().x - 75, Scene::Center().y + 100 }, 150))
+	{
+		nextState = GameState::Playing;
+		stateChanged = true;
+	}
+
+	// 遊び方ボタン
+	if (SimpleGUI::Button(U"遊び方", Vec2{ Scene::Center().x - 60, Scene::Center().y + 150 }, 120))
+	{
+		nextState = GameState::HowToPlay;
+		stateChanged = true;
+	}
+
+	// 設定ボタン
+	if (SimpleGUI::Button(U"設定", Vec2{ Scene::Center().x - 60, Scene::Center().y + 200 }, 120))
+	{
+		nextState = GameState::Settings;
+		stateChanged = true;
+	}
+
+	// ライセンスボタンの表示
+	if (SimpleGUI::Button(U"Licenses", Vec2{ 20, 20 }))
+	{
+		// ライセンス情報を追加
+		LicenseManager::AddLicense
+		({
+			.title = U"Pixel Adventure 1",
+			.copyright = U"Copyright/Attribution Notice: Pixel Frog",
+			.text = U"https://opengameart.org/content/pixel-adventure-1\n"
+					U"Author: Pixel Frog\n"
+					U"License: CC4.0 (Creative Commons Four)"
+		});
+		// ライセンス情報を表示
+		LicenseManager::ShowInBrowser();
+	}
+	
+	// Enterキーでもゲームスタート
+	if (KeyEnter.down())
+	{
+		nextState = GameState::Playing;
+		stateChanged = true;
+	}
+}
+
+void TitleScene::draw() const
+{
+	titleFont(U"芯シューティング").drawAt(Scene::Center(), ColorF{ 1.0, 1.0, 1.0 });
+}
+
+GameState TitleScene::getNextState() const
+{
+	return nextState;
+}
+
+bool TitleScene::isStateChanged() const
+{
+	return stateChanged;
+}

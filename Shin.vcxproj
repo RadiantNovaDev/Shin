@@ -118,12 +118,18 @@
     <ClCompile Include="Ball.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="EnemyBall.cpp" />
+    <ClCompile Include="GamePlayScene.cpp" />
+    <ClCompile Include="HowToPlayScene.cpp" />
     <ClCompile Include="Main.cpp" />
+    <ClCompile Include="PauseScene.cpp" />
     <ClCompile Include="Player.cpp" />
+    <ClCompile Include="ResultScene.cpp" />
+    <ClCompile Include="SettingsScene.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="TitleScene.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="App\engine\texture\box-shadow\128.png" />
@@ -330,10 +336,17 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Ball.h" />
+    <ClInclude Include="BaseScene.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="EnemyBall.h" />
+    <ClInclude Include="GamePlayScene.h" />
+    <ClInclude Include="HowToPlayScene.h" />
+    <ClInclude Include="PauseScene.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="ResultScene.h" />
+    <ClInclude Include="SettingsScene.h" />
     <ClInclude Include="stdafx.h" />
+    <ClInclude Include="TitleScene.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App\example\obj\blacksmith.obj">

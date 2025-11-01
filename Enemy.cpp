@@ -34,7 +34,7 @@ void Enemy::setBroken(bool newStatus)
 	isBroken = newStatus;
 }
 
-bool Enemy::getBroken()
+bool Enemy::getBroken() const
 {
 	return isBroken;
 }
@@ -132,6 +132,12 @@ void Enemy::setDifficulty(int difficulty)
 		autoShootInterval = 1.5; // デフォルトはNormal
 		break;
 	}
+}
+
+void Enemy::resetShootTimer()
+{
+	// 射撃タイマーを少し遅延させて開始
+	autoShootTimer = -1.0; // 1秒の猶予を持たせる
 }
 
 void Enemy::shoot(Array<EnemyBall>& enemyBalls)

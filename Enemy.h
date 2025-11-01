@@ -1,4 +1,7 @@
-﻿#include <Siv3D.hpp>
+﻿#ifndef ENEMY_H
+#define ENEMY_H
+
+#include <Siv3D.hpp>
 #include "EnemyBall.h"
 
 class Enemy
@@ -33,7 +36,7 @@ public:
 	Enemy(double x, double y, double w, double h, Vec2 initialVelocity, bool isBroken);
 	void update();
 	void setBroken(bool newStatus);
-	bool getBroken();
+	bool getBroken() const;
 	void incrementHit();
 	int getHitCount() const;
 	void shoot(Array<EnemyBall>& enemyBalls);
@@ -42,6 +45,9 @@ public:
 	bool isShinMode() const;
 	bool isExplosionFinished() const;
 	void setDifficulty(int difficulty); // 難易度設定（0: Easy, 1: Normal, 2: Hard）
+	void resetShootTimer(); // 射撃タイマーをリセット
 private:
 	void setRandomTarget(); // ランダムな目標位置を設定
 };
+
+#endif // ENEMY_H

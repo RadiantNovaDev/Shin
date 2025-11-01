@@ -1,4 +1,7 @@
-﻿#include <Siv3D.hpp>
+﻿#ifndef PLAYER_H
+#define PLAYER_H
+
+#include <Siv3D.hpp>
 #include "Ball.h"
 
 class Player
@@ -32,3 +35,5 @@ public:
 	bool isShinMode() const;
 	bool isExplosionFinished() const;
 };
+
+#endif // PLAYER_H

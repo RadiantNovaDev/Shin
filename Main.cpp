@@ -11,11 +11,29 @@
 #include "PauseScene.h"
 #include "ResultScene.h"
 
+namespace
+{
+	// 難易度ごとの背景色（0: Easy, 1: Normal, 2: Hard）
+	constexpr ColorF EasyBackgroundColor{ 0.70, 0.85, 0.95 };   // 明るい空色
+	constexpr ColorF NormalBackgroundColor{ 0.60, 0.80, 0.70 }; // 従来の薄緑
+	constexpr ColorF HardBackgroundColor{ 0.55, 0.45, 0.65 };   // 夕暮れの紫
+
+	ColorF GetBackgroundColor(size_t difficulty)
+	{
+		switch (difficulty)
+		{
+		case 0:
+			return EasyBackgroundColor;
+		case 2:
+			return HardBackgroundColor;
+		default:
+			return NormalBackgroundColor;
+		}
+	}
+}
+
 void Main()
 {
-	// 初期設定
-	Scene::SetBackground(ColorF{ 0.6, 0.8, 0.7 });
-
 	GameState gameState = GameState::Title;
 	
 	// 難易度設定（0: Easy, 1: Normal, 2: Hard）
@@ -37,6 +55,9 @@ void Main()
 	// メインループ
 	while (System::Update())
 	{
+		// 背景色を現在の難易度に合わせる（設定画面で切り替えるとその場で反映される）
+		Scene::SetBackground(GetBackgroundColor(difficulty));
+
 		// 現在のシーンに応じて処理を実行
 		switch (gameState)
 		{

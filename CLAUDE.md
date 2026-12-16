@@ -16,7 +16,11 @@ Siv3D 0.6.16（C++）、Visual Studio。プロジェクトは環境変数 `SIV3D
 
 - `Main.cpp`: シーンの登録と全体の設定。難易度ごとの背景色もここ
 - `*Scene.cpp/h`: タイトル、遊び方、設定、プレイ、ポーズ、リザルトの各シーン
-- `Player`、`Enemy`、`Ball`（自機の弾）、`EnemyBall`（敵の弾）
+- `Player`、`Enemy`、`Ball`（自機の弾）、`EnemyBall`（敵の弾）: 1人用。`Scene::DeltaTime()` で進む
+- `VersusMatch`: 2人対戦の計算。通信で2台の結果をそろえるため、入力は引数だけから受け取り、キー、時刻、乱数、Siv3Dの機能、小数を使わない。1秒60回の固定刻みで、位置はピクセル、時間は刻みの数で持つ
+- `FixedStepInput`: 描画フレームごとの入力を、固定刻みごとの入力に直す
+- `VersusScene`: 2人対戦のキーの読み取り、描画、効果音
+- `Tests/VersusMatchTest.cpp`: 対戦の計算の再現性、公平さ、勝敗、入力の取りこぼしの確認。Siv3Dなしで単体でビルドする（手順はファイルの冒頭）。`VersusMatch` か `FixedStepInput` を変えたら実行する
 
 ## 作業のしかた
 

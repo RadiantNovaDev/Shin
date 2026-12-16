@@ -1,11 +1,9 @@
 ﻿#include "PauseScene.h"
 
-PauseScene::PauseScene(const Player& p, const Enemy& e, const Array<Ball>& b, const Array<EnemyBall>& eb)
+PauseScene::PauseScene(const BaseScene& scene)
 	: font(FontMethod::MSDF, 60, Typeface::Heavy)
-	, player(p)
-	, enemy(e)
-	, balls(b)
-	, enemyBalls(eb)
+	, playScene(&scene)
+	, resumeState(GameState::Playing)
 	, nextState(GameState::Paused)
 	, stateChanged(false)
 	, shouldResetGame(false)
@@ -25,7 +23,7 @@ void PauseScene::update()
 	// 再開ボタン
 	if (SimpleGUI::Button(U"再開", Vec2{ buttonY.x - buttonSpacing, buttonY.y - 20 }, buttonWidth))
 	{
-		nextState = GameState::Playing;
+		nextState = resumeState;
 		stateChanged = true;
 	}
 	
@@ -41,22 +39,7 @@ void PauseScene::update()
 void PauseScene::draw() const
 {
 	// ゲーム画面を背景として表示（静止画）
-	player.draw();
-	
-	for (const auto& ball : balls)
-	{
-		ball.draw();
-	}
-
-	for (const auto& enemyBall : enemyBalls)
-	{
-		enemyBall.draw();
-	}
-
-	if (!enemy.getBroken())
-	{
-		enemy.draw();
-	}
+	playScene->draw();
 	
 	// 半透明の黒いオーバーレイ
 	Scene::Rect().draw(ColorF{ 0.0, 0.0, 0.0, 0.5 });
@@ -81,6 +64,12 @@ GameState PauseScene::getNextState() const
 bool PauseScene::isStateChanged() const
 {
 	return stateChanged;
+}
+
+void PauseScene::open(const BaseScene& scene, GameState resume)
+{
+	playScene = &scene;
+	resumeState = resume;
 }
 
 bool PauseScene::shouldReset() const

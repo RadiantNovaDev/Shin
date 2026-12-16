@@ -2,29 +2,24 @@
 #define PAUSESCENE_H
 
 #include "BaseScene.h"
-#include "Player.h"
-#include "Enemy.h"
-#include "Ball.h"
-#include "EnemyBall.h"
 
 class PauseScene : public BaseScene
 {
 private:
 	Font font;
-	const Player& player;
-	const Enemy& enemy;
-	const Array<Ball>& balls;
-	const Array<EnemyBall>& enemyBalls;
+	const BaseScene* playScene; // 背景に表示するプレイ画面
+	GameState resumeState; // 再開した時に戻る状態
 	GameState nextState;
 	bool stateChanged;
 	bool shouldResetGame; // ゲームをリセットするかどうか
 
 public:
-	PauseScene(const Player& p, const Enemy& e, const Array<Ball>& b, const Array<EnemyBall>& eb);
+	PauseScene(const BaseScene& scene);
 	void update() override;
 	void draw() const override;
 	GameState getNextState() const override;
 	bool isStateChanged() const override;
+	void open(const BaseScene& scene, GameState resume); // どのプレイ画面から開いたかを設定
 	bool shouldReset() const; // ゲームリセットが必要かチェック
 };
 

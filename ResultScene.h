@@ -2,32 +2,26 @@
 #define RESULTSCENE_H
 
 #include "BaseScene.h"
-#include "Player.h"
-#include "Enemy.h"
-#include "Ball.h"
-#include "EnemyBall.h"
 
 class ResultScene : public BaseScene
 {
 private:
 	Font font;
 	Font buttonFont;
-	const Player& player;
-	const Enemy& enemy;
-	const Array<Ball>& balls;
-	const Array<EnemyBall>& enemyBalls;
-	GameState currentResult; // Win or Lose
+	const BaseScene* playScene; // 背景に表示するプレイ画面
+	GameState currentResult; // Win, Lose または対戦の結果
+	GameState retryState; // もう一度プレイする時の状態
 	GameState nextState;
 	bool stateChanged;
 	bool shouldResetGame;
 
 public:
-	ResultScene(const Player& p, const Enemy& e, const Array<Ball>& b, const Array<EnemyBall>& eb, GameState result);
+	ResultScene(const BaseScene& scene, GameState result);
 	void update() override;
 	void draw() const override;
 	GameState getNextState() const override;
 	bool isStateChanged() const override;
-	void setResult(GameState result); // 結果を設定
+	void setResult(const BaseScene& scene, GameState result, GameState retry); // 結果を設定
 	bool shouldReset() const; // ゲームリセットが必要かチェック
 };
 

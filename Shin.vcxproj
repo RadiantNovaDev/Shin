@@ -130,6 +130,8 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="TitleScene.cpp" />
+    <ClCompile Include="VersusMatch.cpp" />
+    <ClCompile Include="VersusScene.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="App\engine\texture\box-shadow\128.png" />
@@ -339,14 +341,18 @@
     <ClInclude Include="BaseScene.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="EnemyBall.h" />
+    <ClInclude Include="FixedStepInput.h" />
     <ClInclude Include="GamePlayScene.h" />
     <ClInclude Include="HowToPlayScene.h" />
     <ClInclude Include="PauseScene.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="PlayerInput.h" />
     <ClInclude Include="ResultScene.h" />
     <ClInclude Include="SettingsScene.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="TitleScene.h" />
+    <ClInclude Include="VersusMatch.h" />
+    <ClInclude Include="VersusScene.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App\example\obj\blacksmith.obj">

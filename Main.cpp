@@ -8,6 +8,7 @@
 #include "HowToPlayScene.h"
 #include "SettingsScene.h"
 #include "GamePlayScene.h"
+#include "VersusScene.h"
 #include "PauseScene.h"
 #include "ResultScene.h"
 
@@ -49,8 +50,9 @@ void Main()
 	HowToPlayScene howToPlayScene;
 	SettingsScene settingsScene(difficulty);
 	GamePlayScene gamePlayScene(player, enemy, balls, enemyBalls, difficulty);
-	PauseScene pauseScene(player, enemy, balls, enemyBalls);
-	ResultScene resultScene(player, enemy, balls, enemyBalls, GameState::Win);
+	VersusScene versusScene;
+	PauseScene pauseScene(gamePlayScene);
+	ResultScene resultScene(gamePlayScene, GameState::Win);
 
 	// メインループ
 	while (System::Update())
@@ -70,6 +72,10 @@ void Main()
 				if (gameState == GameState::Playing)
 				{
 					gamePlayScene.initialize();
+				}
+				else if (gameState == GameState::VersusPlaying)
+				{
+					versusScene.initialize();
 				}
 			}
 			break;
@@ -100,7 +106,28 @@ void Main()
 				gameState = gamePlayScene.getNextState();
 				if (gameState == GameState::Win || gameState == GameState::Lose)
 				{
-					resultScene.setResult(gameState);
+					resultScene.setResult(gamePlayScene, gameState, GameState::Playing);
+				}
+				else if (gameState == GameState::Paused)
+				{
+					pauseScene.open(gamePlayScene, GameState::Playing);
+				}
+			}
+			break;
+
+		case GameState::VersusPlaying:
+			versusScene.update();
+			versusScene.draw();
+			if (versusScene.isStateChanged())
+			{
+				gameState = versusScene.getNextState();
+				if (gameState == GameState::Paused)
+				{
+					pauseScene.open(versusScene, GameState::VersusPlaying);
+				}
+				else
+				{
+					resultScene.setResult(versusScene, gameState, GameState::VersusPlaying);
 				}
 			}
 			break;
@@ -124,6 +151,9 @@ void Main()
 
 		case GameState::Win:
 		case GameState::Lose:
+		case GameState::VersusPlayer1Win:
+		case GameState::VersusPlayer2Win:
+		case GameState::VersusDraw:
 			resultScene.draw();
 			resultScene.update();
 			if (resultScene.isStateChanged())
@@ -140,6 +170,10 @@ void Main()
 					if (gameState == GameState::Playing)
 					{
 						gamePlayScene.initialize();
+					}
+					else if (gameState == GameState::VersusPlaying)
+					{
+						versusScene.initialize();
 					}
 				}
 			}

@@ -20,7 +20,7 @@ Player::Player(double x, double y, double w, double h, Vec2 initialVelocity)
 	}
 }
 
-void Player::update()
+void Player::update(const PlayerInput& input)
 {
 	// 爆発中の場合、タイマーを更新
 	if (isExploding)
@@ -44,13 +44,13 @@ void Player::update()
 	// ShinModeの時は移動速度が2倍
 	double speedMultiplier = isShinMode() ? 2.0 : 1.0;
 	
-	// AキーまたはLeftキーで左移動
-	if (KeyA.pressed() || KeyLeft.pressed())
+	// 左移動
+	if (input.left)
 	{
 		rect.x = Max((rect.x - velocity.x * speedMultiplier * Scene::DeltaTime()), 0.0);
 	}
-	// DキーまたはRightキーで右移動
-	if (KeyD.pressed() || KeyRight.pressed())
+	// 右移動
+	if (input.right)
 	{
 		rect.x = Min((rect.x + velocity.x * speedMultiplier * Scene::DeltaTime()), Scene::Width() * 1.0 - rect.w);
 	}
@@ -93,7 +93,7 @@ void Player::draw() const
 	}
 }
 
-void Player::shoot(Array<Ball>& balls)
+void Player::shoot(Array<Ball>& balls, const PlayerInput& input)
 {
 	// クールダウン中は撃てない
 	if (shootCooldown > 0.0)
@@ -101,8 +101,8 @@ void Player::shoot(Array<Ball>& balls)
 		return;
 	}
 	
-	// SpaceキーまたはEnterキーで射撃
-	if (KeySpace.down() || KeyEnter.down())
+	// 射撃
+	if (input.shoot)
 	{
 		double shootX = rect.x + rect.w / 2.0;
 		double shootY = rect.y + rect.h / 2.0;

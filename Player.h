@@ -3,6 +3,7 @@
 
 #include <Siv3D.hpp>
 #include "Ball.h"
+#include "PlayerInput.h"
 
 class Player
 {
@@ -25,8 +26,8 @@ private:
 	static constexpr double SHOOT_COOLDOWN_TIME = 0.5; // クールダウン時間（秒）
 public:
 	Player(double x, double y, double w, double h, Vec2 initialVelocity);
-	void update();
-	void shoot(Array<Ball>& balls);
+	void update(const PlayerInput& input);
+	void shoot(Array<Ball>& balls, const PlayerInput& input);
 	void draw() const;
 	const RectF& getRect() const { return rect; }
 	void incrementHit();

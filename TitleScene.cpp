@@ -20,15 +20,22 @@ void TitleScene::update()
 		stateChanged = true;
 	}
 
+	// 2人対戦ボタン
+	if (SimpleGUI::Button(U"2人で対戦", Vec2{ Scene::Center().x - 75, Scene::Center().y + 150 }, 150))
+	{
+		nextState = GameState::VersusPlaying;
+		stateChanged = true;
+	}
+
 	// 遊び方ボタン
-	if (SimpleGUI::Button(U"遊び方", Vec2{ Scene::Center().x - 60, Scene::Center().y + 150 }, 120))
+	if (SimpleGUI::Button(U"遊び方", Vec2{ Scene::Center().x - 60, Scene::Center().y + 200 }, 120))
 	{
 		nextState = GameState::HowToPlay;
 		stateChanged = true;
 	}
 
 	// 設定ボタン
-	if (SimpleGUI::Button(U"設定", Vec2{ Scene::Center().x - 60, Scene::Center().y + 200 }, 120))
+	if (SimpleGUI::Button(U"設定", Vec2{ Scene::Center().x - 60, Scene::Center().y + 250 }, 120))
 	{
 		nextState = GameState::Settings;
 		stateChanged = true;

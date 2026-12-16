@@ -13,6 +13,10 @@ enum class GameState
 	Paused,
 	Win,
 	Lose,
+	VersusPlaying,
+	VersusPlayer1Win,
+	VersusPlayer2Win,
+	VersusDraw,
 	Exit
 };
 

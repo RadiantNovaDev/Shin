@@ -119,6 +119,33 @@ VersusEvents VersusMatch::step(const VersusInputs& inputs)
 	return events;
 }
 
+std::uint32_t VersusMatch::getHash() const
+{
+	std::uint32_t hash = 2166136261u;
+	const auto add = [&hash](int value)
+	{
+		hash = (hash ^ static_cast<std::uint32_t>(value)) * 16777619u;
+	};
+
+	add(tick);
+	for (const auto& apple : apples)
+	{
+		add(apple.x);
+		add(apple.y);
+		add(apple.hitCount);
+		add(apple.shootCooldown);
+		add(apple.explosionTicks);
+	}
+	for (const auto& ball : balls)
+	{
+		add(ball.x);
+		add(ball.y);
+		add(static_cast<int>(ball.owner));
+		add(static_cast<int>(ball.isCore));
+	}
+	return hash;
+}
+
 VersusResult VersusMatch::getResult() const
 {
 	// 片方の爆発が終わっても、もう片方が爆発中なら終わるのを待つ

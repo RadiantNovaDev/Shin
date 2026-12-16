@@ -9,6 +9,7 @@
 #include "SettingsScene.h"
 #include "GamePlayScene.h"
 #include "VersusScene.h"
+#include "OnlineScene.h"
 #include "PauseScene.h"
 #include "ResultScene.h"
 
@@ -46,11 +47,13 @@ void Main()
 	Enemy enemy{ Scene::CenterF().x - 25.0, 0, 50.0, 50.0, {300.0,0}, false };
 
 	// 各シーンの作成
-	TitleScene titleScene(difficulty);
+	const VersusView versusView;
+	OnlineScene onlineScene(versusView);
+	TitleScene titleScene(difficulty, onlineScene.isAvailable());
 	HowToPlayScene howToPlayScene;
 	SettingsScene settingsScene(difficulty);
 	GamePlayScene gamePlayScene(player, enemy, balls, enemyBalls, difficulty);
-	VersusScene versusScene;
+	VersusScene versusScene(versusView);
 	PauseScene pauseScene(gamePlayScene);
 	ResultScene resultScene(gamePlayScene, GameState::Win);
 
@@ -76,6 +79,10 @@ void Main()
 				else if (gameState == GameState::VersusPlaying)
 				{
 					versusScene.initialize();
+				}
+				else if (gameState == GameState::Online)
+				{
+					onlineScene.initialize();
 				}
 			}
 			break;
@@ -129,6 +136,15 @@ void Main()
 				{
 					resultScene.setResult(versusScene, gameState, GameState::VersusPlaying);
 				}
+			}
+			break;
+
+		case GameState::Online:
+			onlineScene.draw();
+			onlineScene.update();
+			if (onlineScene.isStateChanged())
+			{
+				gameState = onlineScene.getNextState();
 			}
 			break;
 

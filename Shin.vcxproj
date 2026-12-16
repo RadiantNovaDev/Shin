@@ -120,8 +120,11 @@
     <ClCompile Include="EnemyBall.cpp" />
     <ClCompile Include="GamePlayScene.cpp" />
     <ClCompile Include="HowToPlayScene.cpp" />
+    <ClCompile Include="LockstepSession.cpp" />
     <ClCompile Include="Main.cpp" />
+    <ClCompile Include="OnlineScene.cpp" />
     <ClCompile Include="PauseScene.cpp" />
+    <ClCompile Include="PhotonConnection.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="ResultScene.cpp" />
     <ClCompile Include="SettingsScene.cpp" />
@@ -132,6 +135,7 @@
     <ClCompile Include="TitleScene.cpp" />
     <ClCompile Include="VersusMatch.cpp" />
     <ClCompile Include="VersusScene.cpp" />
+    <ClCompile Include="VersusView.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="App\engine\texture\box-shadow\128.png" />
@@ -344,6 +348,10 @@
     <ClInclude Include="FixedStepInput.h" />
     <ClInclude Include="GamePlayScene.h" />
     <ClInclude Include="HowToPlayScene.h" />
+    <ClInclude Include="KeyInput.h" />
+    <ClInclude Include="LockstepSession.h" />
+    <ClInclude Include="OnlineConnection.h" />
+    <ClInclude Include="OnlineScene.h" />
     <ClInclude Include="PauseScene.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="PlayerInput.h" />
@@ -353,6 +361,7 @@
     <ClInclude Include="TitleScene.h" />
     <ClInclude Include="VersusMatch.h" />
     <ClInclude Include="VersusScene.h" />
+    <ClInclude Include="VersusView.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App\example\obj\blacksmith.obj">

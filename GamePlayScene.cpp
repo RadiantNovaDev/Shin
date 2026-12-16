@@ -1,17 +1,5 @@
 ﻿#include "GamePlayScene.h"
-
-namespace
-{
-	// 1人用の操作。A/Dまたは左右キーで移動、SpaceまたはEnterで射撃
-	PlayerInput ReadInput()
-	{
-		return PlayerInput{
-			.left = (KeyA.pressed() || KeyLeft.pressed()),
-			.right = (KeyD.pressed() || KeyRight.pressed()),
-			.shoot = (KeySpace.down() || KeyEnter.down())
-		};
-	}
-}
+#include "KeyInput.h"
 
 GamePlayScene::GamePlayScene(Player& p, Enemy& e, Array<Ball>& b, Array<EnemyBall>& eb, size_t& diff)
 	: player(p)
@@ -37,7 +25,7 @@ void GamePlayScene::update()
 	}
 	
 	// プレイヤーの更新と描画
-	const PlayerInput input = ReadInput();
+	const PlayerInput input = ReadSoloInput();
 	player.update(input);
 	if (!player.getDestroyed())
 	{

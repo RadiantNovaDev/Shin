@@ -19,8 +19,16 @@ Siv3D 0.6.16（C++）、Visual Studio。プロジェクトは環境変数 `SIV3D
 - `Player`、`Enemy`、`Ball`（自機の弾）、`EnemyBall`（敵の弾）: 1人用。`Scene::DeltaTime()` で進む
 - `VersusMatch`: 2人対戦の計算。通信で2台の結果をそろえるため、入力は引数だけから受け取り、キー、時刻、乱数、Siv3Dの機能、小数を使わない。1秒60回の固定刻みで、位置はピクセル、時間は刻みの数で持つ
 - `FixedStepInput`: 描画フレームごとの入力を、固定刻みごとの入力に直す
-- `VersusScene`: 2人対戦のキーの読み取り、描画、効果音
-- `Tests/VersusMatchTest.cpp`: 対戦の計算の再現性、公平さ、勝敗、入力の取りこぼしの確認。Siv3Dなしで単体でビルドする（手順はファイルの冒頭）。`VersusMatch` か `FixedStepInput` を変えたら実行する
+- `VersusScene`: PC1台での2人対戦の画面。`VersusView`: 対戦の描画と効果音（オンラインと共有。2Pの青リンゴは `player*.png` の赤を起動時に置き換えて作る）
+- `LockstepSession`: オンラインの同期。互いの入力だけを送り合い、両者の入力がそろった刻みだけ進める（入力の遅延は6刻み）。毎回ハッシュも送り、2台の計算結果の食い違いを検出する
+- `OnlineScene`: オンライン対戦の画面。通信は `OnlineConnection` 越しに使い、実体は `PhotonConnection.cpp`
+- `Tests/VersusMatchTest.cpp`: 対戦の計算の再現性、公平さ、勝敗、入力の取りこぼしの確認。Siv3Dなしで単体でビルドする（手順はファイルの冒頭）。`VersusMatch`、`FixedStepInput`、`LockstepSession` を変えたら実行する
+
+## オンライン対戦（Photon）
+
+- Photon SDKと `PHOTON_APP_ID.SECRET` の両方がある環境でビルドした時だけ有効になる。なければタイトルのボタンが押せない状態になる
+- `PHOTON_APP_ID.SECRET` はGitの管理外。このリポジトリは公開なので、App IDをコミットしない。App IDを含む `App/Shin.exe` もコミットせず、コミット用は `SHIN_OFFLINE` を定義してビルドする
+- `VersusMatch` の計算や `LockstepSession` の形式を変えたら、`PhotonConnection.cpp` の `ProtocolVersion` を上げる
 
 ## 作業のしかた
 

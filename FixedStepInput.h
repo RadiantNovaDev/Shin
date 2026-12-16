@@ -1,6 +1,7 @@
 ﻿#ifndef FIXEDSTEPINPUT_H
 #define FIXEDSTEPINPUT_H
 
+#include <algorithm>
 #include "VersusMatch.h"
 
 // 描画フレームごとの入力を、固定刻みごとの入力に直す。
@@ -34,10 +35,23 @@ public:
 		accumulated += deltaTime;
 	}
 
+	// 進めるべき刻みが残っているか
+	bool hasTick() const
+	{
+		return (accumulated >= TickDuration);
+	}
+
+	// 進められない間（通信相手の入力待ち）に時間が溜まり、後で早回しになるのを防ぐ。
+	// 入力は捨てずに次の刻みまで残す
+	void stall()
+	{
+		accumulated = std::min(accumulated, TickDuration);
+	}
+
 	// 進めるべき刻みが残っていれば入力を渡してtrueを返す
 	bool nextTick(VersusInputs& inputs)
 	{
-		if (accumulated < TickDuration)
+		if (!hasTick())
 		{
 			return false;
 		}

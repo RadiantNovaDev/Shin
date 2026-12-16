@@ -3,6 +3,7 @@
 
 #include <array>
 #include <cstddef>
+#include <cstdint>
 #include <vector>
 #include "PlayerInput.h"
 
@@ -81,6 +82,9 @@ public:
 
 	// 先に爆発した側の爆発が終わるまでに、もう一方も爆発したら引き分け
 	VersusResult getResult() const;
+
+	// 状態のハッシュ。2台の計算結果が一致しているかの確認に使う
+	std::uint32_t getHash() const;
 
 	int getTick() const { return tick; }
 	const std::array<VersusApple, 2>& getApples() const { return apples; }

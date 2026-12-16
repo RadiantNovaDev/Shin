@@ -361,3 +361,6 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Photon App ID (secret)
+PHOTON_APP_ID.SECRET

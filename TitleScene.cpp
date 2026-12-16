@@ -1,11 +1,12 @@
 ﻿#include "TitleScene.h"
 
-TitleScene::TitleScene(size_t& diff)
+TitleScene::TitleScene(size_t& diff, bool onlineEnabled)
 	: titleFont(FontMethod::MSDF, 80, Typeface::Heavy)
 	, buttonFont(FontMethod::MSDF, 30, Typeface::Medium)
 	, nextState(GameState::Title)
 	, stateChanged(false)
 	, difficulty(diff)
+	, onlineAvailable(onlineEnabled)
 {
 }
 
@@ -14,28 +15,35 @@ void TitleScene::update()
 	stateChanged = false;
 	
 	// スタートボタン
-	if (SimpleGUI::Button(U"スタート", Vec2{ Scene::Center().x - 75, Scene::Center().y + 100 }, 150))
+	if (SimpleGUI::Button(U"スタート", Vec2{ Scene::Center().x - 75, Scene::Center().y + 80 }, 150))
 	{
 		nextState = GameState::Playing;
 		stateChanged = true;
 	}
 
 	// 2人対戦ボタン
-	if (SimpleGUI::Button(U"2人で対戦", Vec2{ Scene::Center().x - 75, Scene::Center().y + 150 }, 150))
+	if (SimpleGUI::Button(U"2人で対戦", Vec2{ Scene::Center().x - 75, Scene::Center().y + 124 }, 150))
 	{
 		nextState = GameState::VersusPlaying;
 		stateChanged = true;
 	}
 
+	// オンライン対戦ボタン
+	if (SimpleGUI::Button(U"オンライン対戦", Vec2{ Scene::Center().x - 95, Scene::Center().y + 168 }, 190, onlineAvailable))
+	{
+		nextState = GameState::Online;
+		stateChanged = true;
+	}
+
 	// 遊び方ボタン
-	if (SimpleGUI::Button(U"遊び方", Vec2{ Scene::Center().x - 60, Scene::Center().y + 200 }, 120))
+	if (SimpleGUI::Button(U"遊び方", Vec2{ Scene::Center().x - 60, Scene::Center().y + 212 }, 120))
 	{
 		nextState = GameState::HowToPlay;
 		stateChanged = true;
 	}
 
 	// 設定ボタン
-	if (SimpleGUI::Button(U"設定", Vec2{ Scene::Center().x - 60, Scene::Center().y + 250 }, 120))
+	if (SimpleGUI::Button(U"設定", Vec2{ Scene::Center().x - 60, Scene::Center().y + 256 }, 120))
 	{
 		nextState = GameState::Settings;
 		stateChanged = true;

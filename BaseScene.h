@@ -17,6 +17,7 @@ enum class GameState
 	VersusPlayer1Win,
 	VersusPlayer2Win,
 	VersusDraw,
+	Online,
 	Exit
 };
 

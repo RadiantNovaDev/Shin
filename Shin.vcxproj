@@ -60,6 +60,15 @@
     <IncludePath>$(SIV3D_0_6_16)\include;$(SIV3D_0_6_16)\include\ThirdParty;$(IncludePath)</IncludePath>
     <LibraryPath>$(SIV3D_0_6_16)\lib\Windows;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
+  <!-- Photon SDK。なければオンライン対戦なしでビルドする。場所は環境変数 PHOTON_SDK で変えられる。 /p:ShinOffline=true でSDKがあっても無効にする -->
+  <PropertyGroup>
+    <PHOTON_SDK Condition="'$(PHOTON_SDK)'==''">D:\ProgrammingLibrary\Photon\6.0.4</PHOTON_SDK>
+    <ShinOnline Condition="Exists('$(PHOTON_SDK)\Realtime\LoadBalancing-cpp\inc\Client.h') And Exists('$(ProjectDir)PHOTON_APP_ID.SECRET') And '$(ShinOffline)'!='true'">true</ShinOnline>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(ShinOnline)'=='true'">
+    <IncludePath>$(PHOTON_SDK)\Realtime;$(IncludePath)</IncludePath>
+    <LibraryPath>$(PHOTON_SDK)\RealtimeCore\lib\windows\x86_64;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
       <WarningLevel>Level4</WarningLevel>
@@ -114,6 +123,19 @@
       <Command>xcopy /I /D /Y "$(OutDir)$(TargetFileName)" "$(ProjectDir)App"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(ShinOnline)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>_EG_WINDOWS_PLATFORM;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(ShinOnline)'!='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>SHIN_OFFLINE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Multiplayer_Photon.cpp" Condition="'$(ShinOnline)'=='true'" />
+  </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Ball.cpp" />
     <ClCompile Include="Enemy.cpp" />

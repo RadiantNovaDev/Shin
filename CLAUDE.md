@@ -27,7 +27,9 @@ Siv3D 0.6.16（C++）、Visual Studio。プロジェクトは環境変数 `SIV3D
 ## オンライン対戦（Photon）
 
 - Photon SDKと `PHOTON_APP_ID.SECRET` の両方がある環境でビルドした時だけ有効になる。なければタイトルのボタンが押せない状態になる
-- `PHOTON_APP_ID.SECRET` はGitの管理外。このリポジトリは公開なので、App IDをコミットしない。App IDを含む `App/Shin.exe` もコミットせず、コミット用は `SHIN_OFFLINE` を定義してビルドする
+- SDKは6.0.4 LTS。`D:\ProgrammingLibrary\Photon\6.0.4`（環境変数 `PHOTON_SDK` で変更可）に「Realtime Core SDK」の `RealtimeCore` と「Legacy Realtime Headers」の `Realtime` を並べて置く
+- `Multiplayer_Photon.hpp/.cpp` はSiv3D 0.6.16のアドオンのコピー。hppのリンクするライブラリ名だけを6.x用に変えてある
+- `PHOTON_APP_ID.SECRET` はGitの管理外。このリポジトリは公開なので、App IDをコミットしない。App IDを含む `App/Shin.exe` もコミットせず、コミット用はMSBuildに `/p:ShinOffline=true` を付けてビルドする
 - `VersusMatch` の計算や `LockstepSession` の形式を変えたら、`PhotonConnection.cpp` の `ProtocolVersion` を上げる
 
 ## 作業のしかた

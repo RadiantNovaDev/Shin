@@ -186,6 +186,9 @@
     <ClCompile Include="OnlineScene.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Multiplayer_Photon.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="PhotonConnection.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

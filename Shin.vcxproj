@@ -65,6 +65,11 @@
     <PHOTON_SDK Condition="'$(PHOTON_SDK)'==''">D:\ProgrammingLibrary\Photon\6.0.4</PHOTON_SDK>
     <ShinOnline Condition="Exists('$(PHOTON_SDK)\Realtime\LoadBalancing-cpp\inc\Client.h') And Exists('$(ProjectDir)PHOTON_APP_ID.SECRET') And '$(ShinOffline)'!='true'">true</ShinOnline>
   </PropertyGroup>
+  <!-- App IDを含む実行ファイルは、Gitの管理外の別名で App に置く。公開リポジトリに App ID を上げないため -->
+  <PropertyGroup>
+    <ShinExeName>$(TargetName)$(TargetExt)</ShinExeName>
+    <ShinExeName Condition="'$(ShinOnline)'=='true'">$(TargetName)_online$(TargetExt)</ShinExeName>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(ShinOnline)'=='true'">
     <IncludePath>$(PHOTON_SDK)\Realtime;$(IncludePath)</IncludePath>
     <LibraryPath>$(PHOTON_SDK)\RealtimeCore\lib\windows\x86_64;$(LibraryPath)</LibraryPath>
@@ -91,7 +96,7 @@
       <DelayLoadDLLs>advapi32.dll;crypt32.dll;dwmapi.dll;gdi32.dll;imm32.dll;ole32.dll;oleaut32.dll;opengl32.dll;shell32.dll;shlwapi.dll;user32.dll;winmm.dll;ws2_32.dll;%(DelayLoadDLLs)</DelayLoadDLLs>
     </Link>
     <PostBuildEvent>
-      <Command>xcopy /I /D /Y "$(OutDir)$(TargetFileName)" "$(ProjectDir)App"</Command>
+      <Command>copy /Y "$(OutDir)$(TargetFileName)" "$(ProjectDir)App\$(ShinExeName)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -120,7 +125,7 @@
       <DelayLoadDLLs>advapi32.dll;crypt32.dll;dwmapi.dll;gdi32.dll;imm32.dll;ole32.dll;oleaut32.dll;opengl32.dll;shell32.dll;shlwapi.dll;user32.dll;winmm.dll;ws2_32.dll;%(DelayLoadDLLs)</DelayLoadDLLs>
     </Link>
     <PostBuildEvent>
-      <Command>xcopy /I /D /Y "$(OutDir)$(TargetFileName)" "$(ProjectDir)App"</Command>
+      <Command>copy /Y "$(OutDir)$(TargetFileName)" "$(ProjectDir)App\$(ShinExeName)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(ShinOnline)'=='true'">

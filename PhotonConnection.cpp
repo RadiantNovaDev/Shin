@@ -12,7 +12,8 @@ namespace
 	// 入力の形式や対戦の計算を変えたら番号を上げる。違う番号どうしは出会わない
 	constexpr StringView ProtocolVersion = U"versus-1";
 
-	// 自動で選ぶと2人が別々の地域に分かれて出会えないことがあるため、固定する
+	// 自動で選ぶと2人が別々の地域に分かれて出会えないことがあるため、固定する。
+	// 使える地域は、Photonのダッシュボードにあるアプリの「Regions Filter」で決まる（無料プランは3つまで）
 	const String Region = U"jp";
 
 	constexpr int32 PlayerCount = 2;
@@ -88,11 +89,18 @@ namespace
 			fail(U"通信が切れました（{}）"_fmt(errorCode));
 		}
 
-		void connectReturn(const int32 errorCode, const String&, const String&, const String&) override
+		void connectReturn(const int32 errorCode, const String&, const String& region, const String&) override
 		{
 			if (errorCode)
 			{
 				fail(U"サーバーに接続できませんでした（{}）"_fmt(errorCode));
+				return;
+			}
+			if (region != Region)
+			{
+				// 指定した地域が使えないと、アドオンは一覧の先頭（ヨーロッパなど）につなぐ。遅すぎて遊べないため、つながずに知らせる
+				fail(U"日本のサーバーを使えませんでした（{}）"_fmt(region));
+				disconnect();
 				return;
 			}
 			joinRandomRoom(PlayerCount);

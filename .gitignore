@@ -364,3 +364,5 @@ FodyWeavers.xsd
 
 # Photon App ID (secret)
 PHOTON_APP_ID.SECRET
+# App ID を含む実行ファイル
+App/*_online.exe
